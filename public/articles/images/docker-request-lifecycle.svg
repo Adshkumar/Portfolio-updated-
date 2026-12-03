@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="title desc">
+  <title id="title">Docker client and runtime request lifecycle</title>
+  <desc id="desc">A Docker CLI command passes through the Docker API to the daemon, containerd, and an OCI runtime. The runtime configures Linux kernel isolation and starts the container process. Status and logs return through the same stack.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16a34a"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.zone{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.node{fill:#fff;stroke:#cbd5e1;stroke-width:2}.node-green{fill:#f0fdf4;stroke:#86efac;stroke-width:2}.title{fill:#0f172a;font:700 28px system-ui,sans-serif}.zone-title{fill:#0f172a;font:700 20px system-ui,sans-serif}.label{fill:#334155;font:700 17px system-ui,sans-serif}.body{fill:#475569;font:15px system-ui,sans-serif}.request{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#arrow-blue)}.return{fill:none;stroke:#16a34a;stroke-width:3;marker-end:url(#arrow-green)}.kernel{fill:#1e293b}.kernel-text{fill:#fff;font:700 17px system-ui,sans-serif}.note{fill:#fff7ed;stroke:#fdba74;stroke-width:2}.note-text{fill:#9a3412;font:700 15px system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="500" rx="24"/>
+  <text class="title" x="40" y="52">One Docker command crosses several managed layers</text>
+  <text class="body" x="40" y="82">The CLI is the interface; the daemon and runtime prepare and start the process.</text>
+
+  <rect class="zone" x="36" y="112" width="1048" height="240" rx="18"/>
+  <text class="zone-title" x="60" y="148">Docker management stack</text>
+
+  <rect class="node" x="72" y="178" width="180" height="112" rx="12"/>
+  <text class="label" x="162" y="214" text-anchor="middle">Docker CLI</text>
+  <text class="body" x="162" y="242" text-anchor="middle">docker run</text>
+  <text class="body" x="162" y="264" text-anchor="middle">docker build</text>
+
+  <rect class="node" x="292" y="178" width="180" height="112" rx="12"/>
+  <text class="label" x="382" y="214" text-anchor="middle">Docker API</text>
+  <text class="body" x="382" y="242" text-anchor="middle">client request</text>
+  <text class="body" x="382" y="264" text-anchor="middle">status response</text>
+
+  <rect class="node" x="512" y="178" width="180" height="112" rx="12"/>
+  <text class="label" x="602" y="214" text-anchor="middle">Daemon</text>
+  <text class="body" x="602" y="242" text-anchor="middle">images, networks</text>
+  <text class="body" x="602" y="264" text-anchor="middle">volumes, containers</text>
+
+  <rect class="node" x="732" y="178" width="150" height="112" rx="12"/>
+  <text class="label" x="807" y="214" text-anchor="middle">containerd</text>
+  <text class="body" x="807" y="242" text-anchor="middle">lifecycle</text>
+  <text class="body" x="807" y="264" text-anchor="middle">operations</text>
+
+  <rect class="node-green" x="922" y="178" width="126" height="112" rx="12"/>
+  <text class="label" x="985" y="214" text-anchor="middle">OCI</text>
+  <text class="label" x="985" y="238" text-anchor="middle">runtime</text>
+  <text class="body" x="985" y="264" text-anchor="middle">runc</text>
+
+  <path class="request" d="M252 220H284"/>
+  <path class="request" d="M472 220H504"/>
+  <path class="request" d="M692 220H724"/>
+  <path class="request" d="M882 220H914"/>
+
+  <rect class="kernel" x="36" y="380" width="1048" height="66" rx="16"/>
+  <text class="kernel-text" x="560" y="418" text-anchor="middle">Linux Kernel: namespaces · cgroups · capabilities · seccomp · mounts</text>
+  <path class="request" d="M985 290V372"/>
+
+  <rect class="note" x="36" y="458" width="1048" height="26" rx="13"/>
+  <text class="note-text" x="560" y="476" text-anchor="middle">Status, process output, and logs return toward the CLI through this same management stack.</text>
+</svg>

@@ -2949,6 +2949,9 @@ a.cred:hover {
 }
 
 :root:not([data-theme="light"]) .articleImageButton img:is(
+  [src$="docker-image-layers.svg"],
+  [src$="docker-request-lifecycle.svg"],
+  [src$="docker-vm-comparison.svg"],
   [src$="grpc-http2-layers.svg"],
   [src$="http-evolution-quic.svg"],
   [src$="linux-epoll-io.svg"],
@@ -2968,6 +2971,9 @@ a.cred:hover {
   [src$="tcp-kernel-buffers.svg"]
 ),
 :root:not([data-theme="light"]) .articleImageViewerFigure img:is(
+  [src$="docker-image-layers.svg"],
+  [src$="docker-request-lifecycle.svg"],
+  [src$="docker-vm-comparison.svg"],
   [src$="grpc-http2-layers.svg"],
   [src$="http-evolution-quic.svg"],
   [src$="linux-epoll-io.svg"],

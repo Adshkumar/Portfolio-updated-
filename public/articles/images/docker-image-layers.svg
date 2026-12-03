@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+  <title id="title">Docker image layers become a container writable filesystem</title>
+  <desc id="desc">An image contains ordered read-only layers. Docker starts a container by placing a writable copy-on-write layer above the image. Removing the container removes this writable layer, while Docker volumes keep persistent data outside it.</desc>
+  <defs>
+    <marker id="docker-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker>
+    <style>
+      .bg{fill:#f8fafc}.title{fill:#0f172a;font:700 28px system-ui,sans-serif}.subtitle{fill:#475569;font:15px system-ui,sans-serif}.layer-title{fill:#0f172a;font:700 17px system-ui,sans-serif}.layer-text{fill:#475569;font:15px system-ui,sans-serif}.box-write{fill:#fff7ed;stroke:#fb923c;stroke-width:3}.box-app{fill:#dcfce7;stroke:#22c55e;stroke-width:2}.box-deps{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.box-base{fill:#ede9fe;stroke:#8b5cf6;stroke-width:2}.box-volume{fill:#cffafe;stroke:#0891b2;stroke-width:3}.arrow{fill:none;stroke:#475569;stroke-width:3;marker-end:url(#docker-arrow)}.copy{fill:#fff1f2;stroke:#fb7185;stroke-width:2}.copy-text{fill:#be123c;font:700 15px system-ui,sans-serif}.separator{stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 8}.label{fill:#334155;font:700 14px system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="560" rx="24"/>
+  <text class="title" x="40" y="52">An image is read-only; a container adds a writable layer</text>
+  <text class="subtitle" x="40" y="82">Copy-on-write keeps container changes separate from the original image.</text>
+
+  <text class="label" x="260" y="118" text-anchor="middle">IMAGE LAYERS</text>
+  <text class="label" x="840" y="118" text-anchor="middle">PERSISTENT STORAGE</text>
+
+  <rect class="box-write" x="82" y="142" width="356" height="82" rx="12"/>
+  <text class="layer-title" x="260" y="176" text-anchor="middle">Container writable layer</text>
+  <text class="layer-text" x="260" y="202" text-anchor="middle">temporary process changes</text>
+
+  <rect class="box-app" x="82" y="236" width="356" height="70" rx="12"/>
+  <text class="layer-title" x="260" y="268" text-anchor="middle">Application layer</text>
+  <text class="layer-text" x="260" y="292" text-anchor="middle">source or compiled build output</text>
+
+  <rect class="box-deps" x="82" y="318" width="356" height="70" rx="12"/>
+  <text class="layer-title" x="260" y="350" text-anchor="middle">Dependency layer</text>
+  <text class="layer-text" x="260" y="374" text-anchor="middle">runtime libraries and packages</text>
+
+  <rect class="box-base" x="82" y="400" width="356" height="70" rx="12"/>
+  <text class="layer-title" x="260" y="432" text-anchor="middle">Base image layer</text>
+  <text class="layer-text" x="260" y="456" text-anchor="middle">operating filesystem and core runtime</text>
+
+  <rect class="copy" x="82" y="486" width="356" height="50" rx="12"/>
+  <text class="copy-text" x="260" y="517" text-anchor="middle">Remove container -> remove writable layer</text>
+
+  <path class="arrow" d="M438 183H520"/>
+  <rect class="copy" x="520" y="142" width="118" height="82" rx="12"/>
+  <text class="copy-text" x="579" y="176" text-anchor="middle">Write file</text>
+  <text class="layer-text" x="579" y="202" text-anchor="middle">copy up</text>
+  <path class="arrow" d="M638 183H718"/>
+
+  <rect class="box-volume" x="718" y="142" width="320" height="82" rx="12"/>
+  <text class="layer-title" x="878" y="176" text-anchor="middle">Docker volume</text>
+  <text class="layer-text" x="878" y="202" text-anchor="middle">database data · uploads · state</text>
+
+  <rect class="box-app" x="718" y="236" width="320" height="82" rx="12"/>
+  <text class="layer-title" x="878" y="270" text-anchor="middle">Bind mount</text>
+  <text class="layer-text" x="878" y="296" text-anchor="middle">host directory or source code</text>
+
+  <rect class="box-deps" x="718" y="330" width="320" height="82" rx="12"/>
+  <text class="layer-title" x="878" y="364" text-anchor="middle">tmpfs mount</text>
+  <text class="layer-text" x="878" y="390" text-anchor="middle">memory-only temporary data</text>
+
+  <line class="separator" x1="520" y1="248" x2="520" y2="470"/>
+</svg>

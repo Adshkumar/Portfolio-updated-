@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc">
+  <title id="title">Virtual machines versus Docker containers</title>
+  <desc id="desc">Two stack diagrams compare virtual machines and containers. Virtual machines contain an application and guest operating system above a hypervisor. Containers contain an application and runtime above Docker and share the host operating system kernel.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.host{fill:#e2e8f0;stroke:#64748b;stroke-width:2}.hardware{fill:#1e293b}.hardware-text{fill:#fff;font:700 18px system-ui,sans-serif}.column-title{fill:#0f172a;font:700 24px system-ui,sans-serif}.box-title{fill:#0f172a;font:700 17px system-ui,sans-serif}.box-text{fill:#475569;font:15px system-ui,sans-serif}.vm-app{fill:#ede9fe;stroke:#8b5cf6;stroke-width:2}.vm-os{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}.hypervisor{fill:#0ea5e9;stroke:#0369a1;stroke-width:2}.container-app{fill:#dcfce7;stroke:#22c55e;stroke-width:2}.container-runtime{fill:#fef3c7;stroke:#f59e0b;stroke-width:2}.engine{fill:#cffafe;stroke:#0891b2;stroke-width:2}.host-os{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.divider{stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 8}.badge{fill:#fff;stroke:#cbd5e1;stroke-width:2}.badge-text{fill:#334155;font:700 14px system-ui,sans-serif}.arrow{fill:none;stroke:#475569;stroke-width:2}.summary{fill:#fff7ed;stroke:#fdba74;stroke-width:2}.summary-text{fill:#9a3412;font:700 16px system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="1120" height="620" rx="24"/>
+  <line class="divider" x1="560" y1="86" x2="560" y2="508"/>
+
+  <text class="column-title" x="280" y="54" text-anchor="middle">Virtual Machines</text>
+  <text class="column-title" x="840" y="54" text-anchor="middle">Docker Containers</text>
+
+  <rect class="vm-app" x="82" y="98" width="396" height="88" rx="12"/>
+  <text class="box-title" x="280" y="132" text-anchor="middle">Application + Libraries</text>
+  <text class="box-text" x="280" y="158" text-anchor="middle">Virtual Machine A</text>
+
+  <rect class="vm-app" x="82" y="198" width="396" height="88" rx="12"/>
+  <text class="box-title" x="280" y="232" text-anchor="middle">Application + Libraries</text>
+  <text class="box-text" x="280" y="258" text-anchor="middle">Virtual Machine B</text>
+
+  <rect class="vm-os" x="82" y="298" width="396" height="70" rx="12"/>
+  <text class="box-title" x="280" y="329" text-anchor="middle">Guest Operating Systems</text>
+  <text class="box-text" x="280" y="352" text-anchor="middle">Separate OS for each virtual machine</text>
+
+  <rect class="hypervisor" x="82" y="380" width="396" height="70" rx="12"/>
+  <text class="hardware-text" x="280" y="421" text-anchor="middle">Hypervisor + Virtual Hardware</text>
+
+  <rect class="host-os" x="82" y="462" width="396" height="48" rx="12"/>
+  <text class="box-title" x="280" y="492" text-anchor="middle">Host Operating System</text>
+
+  <rect class="hardware" x="82" y="522" width="396" height="48" rx="12"/>
+  <text class="hardware-text" x="280" y="552" text-anchor="middle">Physical CPU, Memory, Disk, Network</text>
+
+  <rect class="container-app" x="642" y="98" width="396" height="88" rx="12"/>
+  <text class="box-title" x="840" y="132" text-anchor="middle">Application + Runtime</text>
+  <text class="box-text" x="840" y="158" text-anchor="middle">Container A</text>
+
+  <rect class="container-app" x="642" y="198" width="396" height="88" rx="12"/>
+  <text class="box-title" x="840" y="232" text-anchor="middle">Application + Runtime</text>
+  <text class="box-text" x="840" y="258" text-anchor="middle">Container B</text>
+
+  <rect class="container-runtime" x="642" y="298" width="396" height="70" rx="12"/>
+  <text class="box-title" x="840" y="329" text-anchor="middle">Container Runtime</text>
+  <text class="box-text" x="840" y="352" text-anchor="middle">namespaces, cgroups, OCI runtime</text>
+
+  <rect class="engine" x="642" y="380" width="396" height="70" rx="12"/>
+  <text class="hardware-text" x="840" y="421" text-anchor="middle">Docker Engine + containerd</text>
+
+  <rect class="host-os" x="642" y="462" width="396" height="48" rx="12"/>
+  <text class="box-title" x="840" y="492" text-anchor="middle">Host Operating System Kernel</text>
+
+  <rect class="hardware" x="642" y="522" width="396" height="48" rx="12"/>
+  <text class="hardware-text" x="840" y="552" text-anchor="middle">Physical CPU, Memory, Disk, Network</text>
+
+  <rect class="summary" x="82" y="584" width="956" height="28" rx="14"/>
+  <text class="summary-text" x="560" y="603" text-anchor="middle">VMs isolate complete operating systems; containers isolate processes while sharing the host kernel.</text>
+</svg>

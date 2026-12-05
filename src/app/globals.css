@@ -2483,12 +2483,12 @@ a.cred:hover {
     right: max(16px, calc(env(safe-area-inset-right) + 12px));
     width: 28px;
     height: 158px;
-    transform: scale(0.9);
+    transform: scale(0.82);
     transform-origin: top right;
   }
 
   .themePullControl.isHidden {
-    transform: translateY(-8px) scale(0.9);
+    transform: translateY(-8px) scale(0.82);
   }
 
   .themePullAnchor {

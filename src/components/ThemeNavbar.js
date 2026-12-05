@@ -35,7 +35,9 @@ export default function ThemeNavbar() {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const scrollProgress =
         maxScroll > 0 ? window.scrollY / maxScroll : 0;
-      const shouldHide = scrollProgress >= 0.3;
+      const shouldHide =
+        window.matchMedia("(max-width: 640px)").matches &&
+        scrollProgress >= 0.3;
       setPullHidden((hidden) => (hidden === shouldHide ? hidden : shouldHide));
     };
 

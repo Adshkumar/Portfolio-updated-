@@ -2309,6 +2309,190 @@ a.cred:hover {
   margin: 0 4px;
 }
 
+.themePullControl {
+  position: fixed;
+  top: 0;
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 90;
+  width: 156px;
+  height: 174px;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.themePullAnchor {
+  position: absolute;
+  top: 0;
+  right: 3.5px;
+  width: 17px;
+  height: 8px;
+  border-radius: 0 0 3px 3px;
+  background: var(--text-muted);
+}
+
+.themePullRope {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 156px;
+  height: 174px;
+  overflow: visible;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.themePullRope line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3px;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  transition: x2 0.2s ease, y2 0.2s ease;
+}
+
+.themePullButton {
+  position: absolute;
+  top: 109px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  font: inherit;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.themePullControl.isPulling .themePullButton,
+.themePullControl.isPulling .themePullHandle,
+.themePullControl.isPulling .themePullRope line {
+  transition: none;
+}
+
+.themePullControl.isPulling .themePullButton {
+  cursor: grabbing;
+}
+
+.themePullLabel {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.75rem;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(4px);
+  visibility: hidden;
+  white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.themePullButton:hover .themePullLabel,
+.themePullButton:focus-visible .themePullLabel {
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.themePullHandle {
+  display: inline-flex;
+  width: 22px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--text-muted);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transform: rotate(var(--pull-angle, 0deg));
+  transition: transform 0.2s ease;
+}
+
+.themePullGrip {
+  width: 10px;
+  height: 16px;
+  background: repeating-linear-gradient(
+    to bottom,
+    currentColor 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.themePullButton:hover .themePullHandle {
+  transform: translateY(3px) rotate(var(--pull-angle, 0deg));
+}
+
+.themePullButton:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .themePullControl {
+    right: max(8px, env(safe-area-inset-right));
+    width: 28px;
+    height: 158px;
+  }
+
+  .themePullAnchor {
+    right: 3.5px;
+  }
+
+  .themePullRope line {
+    stroke-width: 4px;
+    stroke-dasharray: 2 8;
+  }
+
+  .themePullButton {
+    top: 100px;
+    right: 0;
+  }
+
+  .themePullLabel {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (hover: none) {
+  .themePullButton:hover .themePullLabel {
+    opacity: 0;
+    transform: translateX(4px);
+    visibility: hidden;
+  }
+
+  .themePullButton:focus-visible .themePullLabel {
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+  }
+}
+
+.themePullControl.isPulling .themePullLabel {
+  opacity: 0;
+  transform: translateX(4px);
+  visibility: hidden;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .themePullButton,
+  .themePullLabel,
+  .themePullHandle,
+  .themePullRope line {
+    transition: none;
+  }
+}
+
 /* ===== Technical Articles ===== */
 .srOnly {
   position: absolute;

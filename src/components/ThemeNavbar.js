@@ -11,7 +11,13 @@ import {
 
 export default function ThemeNavbar() {
   const pullStartRef = useRef(null);
-  const [pull, setPull] = useState({ x: 0, y: 0, active: false });
+  const releaseFrameRef = useRef(0);
+  const [pull, setPull] = useState({
+    x: 0,
+    y: 0,
+    active: false,
+    releasing: false,
+  });
   const [pullHidden, setPullHidden] = useState(false);
   const theme = useSyncExternalStore(
     subscribeToTheme,
@@ -42,6 +48,15 @@ export default function ThemeNavbar() {
     };
   }, []);
 
+  useEffect(
+    () => () => {
+      if (releaseFrameRef.current) {
+        cancelAnimationFrame(releaseFrameRef.current);
+      }
+    },
+    []
+  );
+
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
@@ -49,14 +64,16 @@ export default function ThemeNavbar() {
   const nextTheme = theme === "dark" ? "light" : "dark";
 
   const getPullOffset = (event, start) => {
-    const x = Math.max(
+    const deltaX = Math.max(
       -start.left,
       Math.min(window.innerWidth - start.right, event.clientX - start.x)
     );
-    const y = Math.max(
+    const deltaY = Math.max(
       -start.top,
       Math.min(window.innerHeight - start.bottom, event.clientY - start.y)
     );
+    const x = start.offsetX + deltaX;
+    const y = start.offsetY + deltaY;
     const distance = Math.hypot(x, y);
     const maxDistance = window.innerWidth * 0.45;
     const scale = distance > maxDistance ? maxDistance / distance : 1;
@@ -64,28 +81,79 @@ export default function ThemeNavbar() {
     return { x: x * scale, y: y * scale };
   };
 
+  const releasePull = (offset) => {
+    if (releaseFrameRef.current) {
+      cancelAnimationFrame(releaseFrameRef.current);
+      releaseFrameRef.current = 0;
+    }
+
+    if (
+      Math.hypot(offset.x, offset.y) < 5 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setPull({ x: 0, y: 0, active: false, releasing: false });
+      return;
+    }
+
+    const damping = 3;
+    const frequency = 12;
+    const springFrequency = Math.sqrt(frequency ** 2 - damping ** 2);
+    const startedAt = performance.now();
+
+    setPull({ ...offset, active: false, releasing: true });
+
+    const animate = (timestamp) => {
+      const elapsed = (timestamp - startedAt) / 1000;
+      const decay = Math.exp(-damping * elapsed);
+      const factor =
+        decay *
+        (Math.cos(springFrequency * elapsed) +
+          (damping / springFrequency) * Math.sin(springFrequency * elapsed));
+      const x = offset.x * factor;
+      const y = offset.y * factor;
+
+      if (elapsed >= 1.8 || Math.hypot(x, y) < 0.35) {
+        releaseFrameRef.current = 0;
+        setPull({ x: 0, y: 0, active: false, releasing: false });
+        return;
+      }
+
+      setPull({ x, y, active: false, releasing: true });
+      releaseFrameRef.current = requestAnimationFrame(animate);
+    };
+
+    releaseFrameRef.current = requestAnimationFrame(animate);
+  };
+
   const startPull = (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    if (releaseFrameRef.current) {
+      cancelAnimationFrame(releaseFrameRef.current);
+      releaseFrameRef.current = 0;
+    }
 
     const bounds = event.currentTarget.getBoundingClientRect();
     pullStartRef.current = {
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
+      offsetX: pull.x,
+      offsetY: pull.y,
       left: bounds.left,
       right: bounds.right,
       top: bounds.top,
       bottom: bounds.bottom,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
-    setPull({ x: 0, y: 0, active: true });
+    setPull({ ...pull, active: true, releasing: false });
   };
 
   const movePull = (event) => {
     const start = pullStartRef.current;
     if (!start || start.pointerId !== event.pointerId) return;
 
-    setPull({ ...getPullOffset(event, start), active: true });
+    setPull({ ...getPullOffset(event, start), active: true, releasing: false });
   };
 
   const endPull = (event) => {
@@ -95,16 +163,17 @@ export default function ThemeNavbar() {
     const offset = getPullOffset(event, start);
     pullStartRef.current = null;
 
-    if (Math.hypot(offset.x, offset.y) >= 50) {
+    const distance = Math.hypot(offset.x, offset.y);
+    if (distance >= 50) {
       toggleTheme();
     }
 
-    setPull({ x: 0, y: 0, active: false });
+    releasePull(offset);
   };
 
   const cancelPull = () => {
     pullStartRef.current = null;
-    setPull({ x: 0, y: 0, active: false });
+    releasePull({ x: pull.x, y: pull.y });
   };
 
   return (
@@ -112,8 +181,8 @@ export default function ThemeNavbar() {
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <div
         className={`themePullControl${pull.active ? " isPulling" : ""}${
-          pullHidden && !pull.active ? " isHidden" : ""
-        }`}
+          pull.releasing ? " isReleasing" : ""
+        }${pullHidden && !pull.active ? " isHidden" : ""}`}
         aria-label="Theme control"
       >
         <span className="themePullAnchor" aria-hidden="true" />

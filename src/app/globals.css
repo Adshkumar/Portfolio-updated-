@@ -2379,7 +2379,10 @@ a.cred:hover {
 
 .themePullControl.isPulling .themePullButton,
 .themePullControl.isPulling .themePullHandle,
-.themePullControl.isPulling .themePullRope line {
+.themePullControl.isPulling .themePullRope line,
+.themePullControl.isReleasing .themePullButton,
+.themePullControl.isReleasing .themePullHandle,
+.themePullControl.isReleasing .themePullRope line {
   transition: none;
 }
 
@@ -2449,6 +2452,12 @@ a.cred:hover {
     right: max(8px, env(safe-area-inset-right));
     width: 28px;
     height: 158px;
+    transform: scale(0.9);
+    transform-origin: top right;
+  }
+
+  .themePullControl.isHidden {
+    transform: translateY(-8px) scale(0.9);
   }
 
   .themePullAnchor {

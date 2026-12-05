@@ -1,6 +1,7 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
+import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   getServerThemeSnapshot,
@@ -217,7 +218,19 @@ export default function ThemeNavbar() {
             {nextTheme === "light" ? "Light" : "Dark"} ↓
           </span>
           <span className="themePullHandle" aria-hidden="true">
-            <span className="themePullGrip" />
+            <span className="themePullLoop" />
+            <Image
+              src={
+                theme === "light"
+                  ? "/adarsh-profile-light.png"
+                  : "/adarsh-profile.png"
+              }
+              alt=""
+              aria-hidden="true"
+              width={150}
+              height={150}
+              className="themePullPortrait"
+            />
           </span>
         </button>
       </div>

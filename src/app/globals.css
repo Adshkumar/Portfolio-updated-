@@ -2312,7 +2312,7 @@ a.cred:hover {
 .themePullControl {
   position: fixed;
   top: 0;
-  right: max(12px, env(safe-area-inset-right));
+  right: max(20px, calc(env(safe-area-inset-right) + 12px));
   z-index: 90;
   width: 156px;
   height: 174px;
@@ -2360,8 +2360,8 @@ a.cred:hover {
 
 .themePullButton {
   position: absolute;
-  top: 109px;
-  right: 0;
+  top: 115px;
+  right: -11px;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -2413,28 +2413,59 @@ a.cred:hover {
 }
 
 .themePullHandle {
+  position: relative;
   display: inline-flex;
-  width: 22px;
-  height: 58px;
+  width: 46px;
+  height: 46px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--text-muted);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  border: 2px solid #91651a;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff0a8 0%,
+    #f6d66b 34%,
+    #d2a339 100%
+  );
+  color: #513710;
+  box-shadow:
+    inset 0 0 0 2px #f4d276,
+    inset 0 0 0 4px #b38022,
+    inset 0 0 0 6px rgba(255, 238, 167, 0.75),
+    0 3px 8px rgba(0, 0, 0, 0.24);
   transform: rotate(var(--pull-angle, 0deg));
   transition: transform 0.2s ease;
 }
 
-.themePullGrip {
-  width: 10px;
-  height: 16px;
-  background: repeating-linear-gradient(
-    to bottom,
-    currentColor 0 1px,
-    transparent 1px 4px
-  );
+.themePullHandle::before {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 247, 216, 0.75);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.themePullLoop {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #735017;
+  border-radius: 50%;
+  background: #dcae4b;
+  transform: translateX(-50%);
+}
+
+.themePullPortrait {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #735017;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 244, 198, 0.8);
+  object-fit: cover;
+  object-position: center 24%;
 }
 
 .themePullButton:hover .themePullHandle {
@@ -2449,7 +2480,7 @@ a.cred:hover {
 
 @media (max-width: 640px) {
   .themePullControl {
-    right: max(8px, env(safe-area-inset-right));
+    right: max(16px, calc(env(safe-area-inset-right) + 12px));
     width: 28px;
     height: 158px;
     transform: scale(0.9);
@@ -2470,8 +2501,8 @@ a.cred:hover {
   }
 
   .themePullButton {
-    top: 100px;
-    right: 0;
+    top: 115px;
+    right: -11px;
   }
 
   .themePullLabel {

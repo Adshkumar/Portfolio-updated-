@@ -2501,8 +2501,18 @@ a.cred:hover {
   }
 
   .themePullButton {
-    top: 115px;
-    right: -11px;
+    top: 118px;
+    right: -8px;
+  }
+
+  .themePullHandle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .themePullPortrait {
+    width: 20px;
+    height: 20px;
   }
 
   .themePullLabel {

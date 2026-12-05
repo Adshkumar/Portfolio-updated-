@@ -12,6 +12,7 @@ import {
 export default function ThemeNavbar() {
   const pullStartRef = useRef(null);
   const [pull, setPull] = useState({ x: 0, y: 0, active: false });
+  const [pullHidden, setPullHidden] = useState(false);
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -21,6 +22,25 @@ export default function ThemeNavbar() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const updatePullVisibility = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollProgress =
+        maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      const shouldHide = scrollProgress >= 0.3;
+      setPullHidden((hidden) => (hidden === shouldHide ? hidden : shouldHide));
+    };
+
+    updatePullVisibility();
+    window.addEventListener("scroll", updatePullVisibility, { passive: true });
+    window.addEventListener("resize", updatePullVisibility);
+
+    return () => {
+      window.removeEventListener("scroll", updatePullVisibility);
+      window.removeEventListener("resize", updatePullVisibility);
+    };
+  }, []);
 
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
@@ -91,7 +111,9 @@ export default function ThemeNavbar() {
     <>
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <div
-        className={`themePullControl${pull.active ? " isPulling" : ""}`}
+        className={`themePullControl${pull.active ? " isPulling" : ""}${
+          pullHidden && !pull.active ? " isHidden" : ""
+        }`}
         aria-label="Theme control"
       >
         <span className="themePullAnchor" aria-hidden="true" />

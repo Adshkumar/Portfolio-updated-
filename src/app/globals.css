@@ -2318,6 +2318,14 @@ a.cred:hover {
   height: 174px;
   color: var(--text);
   pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.themePullControl.isHidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .themePullAnchor {
@@ -2485,6 +2493,7 @@ a.cred:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .themePullControl,
   .themePullButton,
   .themePullLabel,
   .themePullHandle,

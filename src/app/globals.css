@@ -2478,6 +2478,12 @@ a.cred:hover {
   border-radius: 999px;
 }
 
+@media (min-width: 1024px) {
+  .themePullControl {
+    right: max(150px, calc(env(safe-area-inset-right) + 142px));
+  }
+}
+
 @media (max-width: 640px) {
   .themePullControl {
     right: max(16px, calc(env(safe-area-inset-right) + 12px));

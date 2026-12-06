@@ -107,10 +107,10 @@ export const experiences = [
     storeLink: "https://apps.microsoft.com/detail/9PB2K096PHCQ",
     githubLink: "https://github.com/Adshkumar/Notch",
     points: [
-      "Built Notro, a customizable Windows desktop companion that turns a top-edge notch or floating pill into a hub for live activities, quick controls, and everyday tools.",
-      "Developed a modular WPF application with 22 configurable Home cards, detachable tabs, global shortcuts, live themes, and native integrations for media, audio, clipboard, windows, and devices.",
-      "Added productivity tools including notes, reminders, a Pomodoro timer, file shelf, screen capture, document conversion, and PDF editing.",
-      "Designed for local use and privacy: settings and feature data stay on the PC, telemetry is not included, and optional network features connect only to their documented services.",
+      "Built <strong>Notro</strong>, a customizable Windows desktop companion that turns a top-edge notch or floating pill into a hub for live activities, quick controls, and everyday tools.",
+      "Developed a modular WPF application with <strong>22 configurable Home cards</strong>, detachable tabs, global shortcuts, live themes, and native integrations for media, audio, clipboard, windows, and devices.",
+      "Added productivity tools including notes, reminders, a Pomodoro timer, file shelf, screen capture, document conversion, and <strong>PDF editing</strong>.",
+      "Designed for local use and privacy: settings and feature data stay on the PC, <strong>telemetry is not included</strong>, and optional network features connect only to their documented services.",
     ],
   },
   {
@@ -125,11 +125,11 @@ export const experiences = [
     githubLink: "https://github.com/Adshkumar/r0",
     articleLink: "/experience/r0",
     points: [
-      "Built r0, a cross-platform desktop code editor combining AI agents, an integrated terminal, Git, and database tools in one workspace.",
-      "Implemented Agent, Plan, and Ask workflows with up to 24 tool-use steps, support for 17+ AI providers, and approval-gated execution.",
-      "Added inline AI code reviews with Accept / Reject controls, multi-tab terminal sessions, and integrated Git and GitHub workflows.",
-      "Expanded the editor with language-server support, Vim mode, split panes, workspace search, debugging adapters, project previews, and installable extensions.",
-      "Designed for developer control with local-first API key management, session recovery, zero telemetry, and no subscription lock-in.",
+      "Built r0, a cross-platform desktop code editor combining <strong>AI agents</strong>, an integrated terminal, Git, and database tools in one workspace.",
+      "Implemented Agent, Plan, and Ask workflows with up to <strong>24 tool-use steps</strong>, support for <strong>17+ AI providers</strong>, and approval-gated execution.",
+      "Added <strong>AI code reviews</strong> with Accept / Reject controls, multi-tab terminal sessions, and integrated Git and GitHub workflows.",
+      "Expanded the editor with <strong>language-server support</strong>, Vim mode, split panes, workspace search, debugging adapters, project previews, and installable extensions.",
+      "Designed for developer control with local-first API key management, session recovery, <strong>zero telemetry</strong>, and no subscription lock-in.",
     ],
   },
   {
@@ -143,7 +143,7 @@ export const experiences = [
     // proofLink: "https://dtest-inky.vercel.app/",
     githubLink: "https://github.com/Adshkumar/Dtest",
     points: [
-      "Developed DTEST, a responsive multi-page website featuring an admin dashboard, client portal, and service pages.",
+      "Developed DTEST, a responsive multi-page website featuring an <strong>admin dashboard</strong>, client portal, and service pages.",
       "Created consistent, custom-styled interfaces and interactive experiences for contact forms and service demonstrations.",
       "Built dynamic business statistics displays and refined layouts to work across devices.",
     ],
@@ -159,9 +159,9 @@ export const experiences = [
     githubLink: "https://github.com/Adshkumar/Finance-Tracker",
     points: [
       "Built a mobile budgeting app for tracking accounts, income, expenses, and monthly budgets across iOS and Android.",
-      "Integrated Gemini AI for receipt scanning, voice-based transaction entry, and conversational spending assistance.",
-      "Implemented Clerk authentication with Supabase and PostgreSQL, including row-level security for user financial data.",
-      "Added transaction search and analytics, Excel export, account management, and biometric or PIN-based app locking.",
+      "Integrated Gemini AI for <strong>receipt scanning</strong>, <strong>voice-based transaction entry</strong>, and conversational spending assistance.",
+      "Implemented Clerk authentication with Supabase and PostgreSQL, including <strong>row-level security</strong> for user financial data.",
+      "Added transaction search and analytics, Excel export, and biometric or PIN-based app locking.",
     ],
   },
   {
@@ -174,8 +174,8 @@ export const experiences = [
     proofLink: "https://www.iplauction.site/",
     githubLink: "https://github.com/Adshkumar/ipl-auction",
     points: [
-      "Built a real-time multiplayer IPL auction simulator where friends host auction rooms, manage franchise budgets and squad limits, and bid on players together.",
-      "Synchronized live auction timers and bidding across players, with AI franchise bots and post-auction squad ratings.",
+      "Built a <strong>real-time IPL auction</strong> simulator where friends host auction rooms, manage franchise budgets and squad limits, and bid on players together.",
+      "Synchronized live auction timers and bidding across players, with <strong>AI franchise bots</strong> and <strong>post-auction squad ratings</strong>.",
     ],
   },
   {
@@ -189,8 +189,8 @@ export const experiences = [
     proofLink: "https://url-linksnap.vercel.app/",
     githubLink: "https://github.com/Adshkumar/URL-Shortener",
     points: [
-      "Built a full-stack platform for creating custom short links, managing URLs, and tracking link performance.",
-      "Implemented JWT authentication, protected user dashboards, click analytics, and real-time URL statistics.",
+      "Built a full-stack platform for creating <strong>custom short links</strong>, managing URLs, and tracking link performance.",
+      "Implemented JWT authentication, protected user dashboards, <strong>click analytics</strong>, and <strong>real-time URL statistics</strong>.",
       "Developed responsive link-management interfaces and REST APIs with the MERN stack.",
       "Orchestrated the MongoDB database, API, and frontend with Docker Compose, using a shared bridge network and persistent database storage.",
     ],
@@ -206,8 +206,8 @@ export const experiences = [
     proofLink: "https://agentic-flow-ai.vercel.app/",
     githubLink: "https://github.com/Adshkumar/Agentic-AI",
     points: [
-      "Built an AI-powered application builder that turns natural-language prompts into React code rendered in a live browser preview.",
-      "Integrated Gemini generation and a Cline SDK agent for streaming, file-by-file app improvements in authenticated workspaces.",
+      "Built an AI-powered application builder that turns natural-language prompts into <strong>React code rendered in a live browser preview</strong>.",
+      "Integrated Gemini generation and a Cline SDK agent for <strong>file-by-file app improvements</strong> in authenticated workspaces.",
       "Persisted chat history, workspaces, generated files, plan details, and credits with Clerk, Prisma, and PostgreSQL.",
     ],
   },
@@ -222,8 +222,8 @@ export const experiences = [
     proofLink: "https://chat-application-sable-rho.vercel.app/",
     githubLink: "https://github.com/Adshkumar/ChatApplication",
     points: [
-      "Built a real-time chat application with secure authentication, room-based messaging, live status, and typing indicators.",
-      "Implemented WebSocket-powered communication and persistent message history for a seamless, interactive user experience.",
+      "Built a <strong>real-time chat</strong> application with secure authentication, room-based messaging, live status, and typing indicators.",
+      "Implemented <strong>WebSocket-powered communication</strong> and persistent message history for a seamless, interactive user experience.",
       "Added separate Dockerfiles for the backend and frontend, plus Docker Compose to run the application services together.",
     ],
   },
@@ -238,8 +238,8 @@ export const experiences = [
     proofLink: "https://adarsh-interviewai.vercel.app/",
     githubLink: "https://github.com/Adshkumar/ai-interview-platform-",
     points: [
-      "Built an AI-powered mock interview platform with user auth, interview flow logic, and automated feedback generation.",
-      "Integrated Puppeteer-based report generation and file handling to create a more complete evaluation workflow.",
+      "Built an AI-powered mock interview platform with user auth, interview flow logic, and <strong>automated feedback generation</strong>.",
+      "Integrated Puppeteer-based <strong>report generation</strong> and file handling to create a more complete evaluation workflow.",
       "Containerized the frontend and backend with separate Dockerfiles for isolated Node.js runtime environments.",
     ],
   },
@@ -254,8 +254,8 @@ export const experiences = [
     proofLink: "https://uber-psi-three.vercel.app/",
     githubLink: "https://github.com/Adshkumar/UBER",
     points: [
-      "Built backend architecture for ride-booking workflows including secure auth, driver management, and protected endpoints.",
-      "Implemented real-time communication for rider and driver coordination and optimized MongoDB data models for product workflows.",
+      "Built backend architecture for <strong>ride-booking workflows</strong> including secure auth, driver management, and protected endpoints.",
+      "Implemented <strong>real-time communication</strong> for rider and driver coordination and optimized MongoDB data models for product workflows.",
     ],
   },
 ];

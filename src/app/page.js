@@ -61,7 +61,7 @@ export default function Home({ initialBlogOpen = false }) {
   useScrollReveal();
 
   return (
-    <div className="page">
+    <div className="page homePage">
       <main className="container">
         <Hero initialBlogOpen={initialBlogOpen} />
         <About />

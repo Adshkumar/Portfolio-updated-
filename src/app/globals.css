@@ -3647,19 +3647,29 @@ a.cred:hover {
 
 /* ===== Reveal animation (subtle) ===== */
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: none;
+}
+
+.homePage .reveal {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.reveal.active {
+.homePage .reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.active {
+  .homePage .reveal,
+  .homePage .reveal.active {
     opacity: 1;
     transform: none;
     transition: none;

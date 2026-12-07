@@ -358,12 +358,9 @@
   "skills": {
     "Frontend": [
       "React",
-      "Next.js",
       "JavaScript",
-      "TypeScript",
       "HTML/CSS",
-      "Tailwind",
-      "Responsive Design"
+      "Tailwind"
     ],
     "Backend": [
       "Node.js",
@@ -374,21 +371,19 @@
       "Authentication",
       "API Design"
     ],
-    "Databases & Tools": [
+    "Databases & Cloud": [
       "MongoDB",
-      "Git",
+      "Firebase",
       "Docker",
       "Vercel",
-      "GitHub",
-      "Postman"
+      "Render"
     ],
-    "Mobile & AI": [
-      "React Native",
-      "Android",
-      "AI Integration",
-      "Prompt Engineering",
-      "Automation",
-      "Puppeteer"
+    "Tools": [
+      "Git",
+      "GitHub",
+      "Postman",
+      "VS Code",
+      "r0"
     ]
   }
 }

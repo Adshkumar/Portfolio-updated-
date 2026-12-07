@@ -348,12 +348,9 @@ export const skillCategories = [
     icon: "fas fa-laptop-code",
     skills: [
       "React",
-      "Next.js",
       "JavaScript",
-      "TypeScript",
       "HTML/CSS",
       "Tailwind",
-      "Responsive Design",
     ],
   },
   {
@@ -370,20 +367,13 @@ export const skillCategories = [
     ],
   },
   {
-    title: "Databases & Tools",
-    icon: "fas fa-database",
-    skills: ["MongoDB", "Git", "Docker", "Vercel", "GitHub", "Postman"],
+    title: "Databases & Cloud",
+    icon: "fas fa-cloud",
+    skills: ["MongoDB", "Firebase", "Docker", "Vercel", "Render"],
   },
   {
-    title: "Mobile & AI",
-    icon: "fas fa-robot",
-    skills: [
-      "React Native",
-      "Android",
-      "AI Integration",
-      "Prompt Engineering",
-      "Automation",
-      "Puppeteer",
-    ],
+    title: "Tools",
+    icon: "fas fa-toolbox",
+    skills: ["Git", "GitHub", "Postman", "VS Code", "r0"],
   },
 ];

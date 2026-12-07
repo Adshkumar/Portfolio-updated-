@@ -369,7 +369,7 @@ export const skillCategories = [
   {
     title: "Databases & Cloud",
     icon: "fas fa-cloud",
-    skills: ["MongoDB", "Firebase", "Docker", "Vercel", "Render"],
+    skills: ["MongoDB", "Firebase", "Supabase", "Docker", "Vercel", "Render"],
   },
   {
     title: "Tools",

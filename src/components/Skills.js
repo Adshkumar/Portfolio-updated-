@@ -76,7 +76,7 @@ export default function Skills() {
                   <span key={j}>
                     {localIcon && (
                       <img
-                        className="skillIcon"
+                        className={`skillIcon${skill === "VS Code" ? " skillIconVsCode" : ""}`}
                         src={localIcon}
                         alt=""
                         aria-hidden="true"

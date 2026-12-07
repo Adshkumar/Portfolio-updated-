@@ -2070,6 +2070,10 @@ a.cred:hover {
   object-fit: contain;
 }
 
+:root:not([data-theme="light"]) .skillIconVsCode {
+  filter: grayscale(1) brightness(0) invert(1);
+}
+
 :root[data-theme="light"] .skillIcon {
   filter: brightness(0);
 }

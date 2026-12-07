@@ -374,6 +374,7 @@
     "Databases & Cloud": [
       "MongoDB",
       "Firebase",
+      "Supabase",
       "Docker",
       "Vercel",
       "Render"

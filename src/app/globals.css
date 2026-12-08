@@ -3116,6 +3116,14 @@ a.cred:hover {
   overflow-wrap: normal;
 }
 
+.articleProse .katex-display {
+  max-width: 100%;
+  margin: 1.25em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
 .articleProse .hljs-keyword,
 .articleProse .hljs-literal,
 .articleProse .hljs-type {
@@ -3201,6 +3209,17 @@ a.cred:hover {
   margin: 0;
 }
 
+.articleProse .articleImageButton img[src$="attention-is-all-you-need-scaled-dot-product.png"] {
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .articleProse .articleImageButton img[src$="attention-is-all-you-need-scaled-dot-product.png"] {
+    max-width: 210px;
+  }
+}
+
 :root:not([data-theme="light"]) .articleImageButton img:is(
   [src$="docker-image-layers.svg"],
   [src$="docker-request-lifecycle.svg"],
@@ -3209,6 +3228,7 @@ a.cred:hover {
   [src$="http-evolution-quic.svg"],
   [src$="linux-epoll-io.svg"],
   [src$="llm-generation-pipeline.svg"],
+  [src$="attention-is-all-you-need-scaled-dot-product.png"],
   [src$="rate-limiter-flow.svg"],
   [src$="rpc-request-lifecycle.svg"],
   [src$="weight-space-exp1-game.svg"],
@@ -3231,6 +3251,7 @@ a.cred:hover {
   [src$="http-evolution-quic.svg"],
   [src$="linux-epoll-io.svg"],
   [src$="llm-generation-pipeline.svg"],
+  [src$="attention-is-all-you-need-scaled-dot-product.png"],
   [src$="rate-limiter-flow.svg"],
   [src$="rpc-request-lifecycle.svg"],
   [src$="weight-space-exp1-game.svg"],

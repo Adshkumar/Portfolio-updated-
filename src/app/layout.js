@@ -2,6 +2,7 @@
 import { siteConfig, socialLinks } from "@/config/portfolio";
 import VisitorCounter from "@/components/VisitorCounter";
 import { Inter } from "next/font/google";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const inter = Inter({

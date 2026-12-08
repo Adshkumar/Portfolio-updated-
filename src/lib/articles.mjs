@@ -2,12 +2,59 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import hljs from "highlight.js/lib/common";
-import { marked, Renderer } from "marked";
+import katex from "katex";
+import { Marked, marked, Renderer } from "marked";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const articlesDirectory = path.join(projectRoot, "content", "articles");
 const publicDirectory = path.join(projectRoot, "public");
 const articleAssetsDirectory = path.join(publicDirectory, "articles");
+
+const mathExtensions = [
+  {
+    name: "blockMath",
+    level: "block",
+    start(source) {
+      return /^(?: {0,3}\\\[|\$\$)/m.exec(source)?.index;
+    },
+    tokenizer(source) {
+      const match = /^(?: {0,3}\\\[([\s\S]*?)\\\]| {0,3}\$\$([\s\S]*?)\$\$)(?:[ \t]*\n|[ \t]*$)/.exec(source);
+      if (!match) return;
+      return {
+        type: "blockMath",
+        raw: match[0],
+        text: match[1] ?? match[2],
+      };
+    },
+    renderer(token) {
+      return `${katex.renderToString(token.text.trim(), {
+        displayMode: true,
+        throwOnError: true,
+      })}\n`;
+    },
+  },
+  {
+    name: "inlineMath",
+    level: "inline",
+    start(source) {
+      const index = source.indexOf("\\(");
+      return index < 0 ? undefined : index;
+    },
+    tokenizer(source) {
+      const match = /^\\\(([\s\S]+?)\\\)/.exec(source);
+      if (!match) return;
+      return {
+        type: "inlineMath",
+        raw: match[0],
+        text: match[1],
+      };
+    },
+    renderer(token) {
+      return katex.renderToString(token.text, { throwOnError: true });
+    },
+  },
+];
+const articleMarkdown = new Marked({ extensions: mathExtensions });
 
 export const ARTICLE_CATEGORIES = [
   "Data Structures",
@@ -283,7 +330,7 @@ export function renderArticleMarkdown(body) {
     return `<h${depth} id="${escapeHtml(id)}">${renderer.parser.parseInline(tokens)}</h${depth}>\n`;
   };
   return {
-    html: marked.parse(body, { gfm: true, breaks: false, renderer }),
+    html: articleMarkdown.parse(body, { gfm: true, breaks: false, renderer }),
     headings: getHeadings(body).filter((heading) => heading.depth === 2 || heading.depth === 3),
   };
 }

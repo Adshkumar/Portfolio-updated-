@@ -85,6 +85,16 @@ test("renders Markdown without raw HTML or dangerous URL schemes", () => {
   assert.match(html, /&lt;script&gt;/i);
 });
 
+test("renders inline and display math while leaving code examples untouched", () => {
+  const { html } = renderArticleMarkdown(
+    "Inline \\(QK^\\top\\) equation.\n\n\\[\nY=AV\n\\]\n\n```text\n\\\\(not math\\\\)\n```"
+  );
+  assert.match(html, /class="katex"/);
+  assert.match(html, /class="katex-display"/);
+  assert.match(html, /not math/);
+  assert.match(html, /language-text/);
+});
+
 test("renders local article images as accessible full-size buttons", () => {
   const { html } = renderArticleMarkdown('![Ring diagram](/articles/images/ring.svg "Hash ring")');
   assert.match(html, /<button type="button" class="articleImageButton"/);

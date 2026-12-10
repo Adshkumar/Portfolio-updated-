@@ -1,5 +1,5 @@
 ---
-title: "HTTP Internals: The Evolution from HTTP/1.1 to HTTP/2 and HTTP/3 QUIC"
+title: "HTTP/1.1 vs. HTTP/2 vs. HTTP/3"
 description: "A deep dive into HTTP transport mechanics, framing layers, multiplexing, head-of-line blocking, and the UDP migration behind HTTP/3 QUIC."
 slug: "http-internals-evolution-http1-http2-http3-quic"
 date: "2026-10-26"

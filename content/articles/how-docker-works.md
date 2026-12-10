@@ -1,5 +1,5 @@
 ---
-title: "How Docker Works: A Technical Deep Dive"
+title: "How Docker Works"
 description: "Learn Docker from the basics of servers and virtual machines to containers, images, networking, storage, security, and orchestration."
 slug: "how-docker-works"
 date: "2026-12-03"

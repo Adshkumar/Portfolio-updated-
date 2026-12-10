@@ -1,5 +1,5 @@
 ---
-title: "The Q, K, V Matrices"
+title: "Q, K & V Matrices in Attention"
 description: "Trace how Transformer attention projects token representations into queries, keys, and values, then turns them into a weighted context using a worked example and PyTorch."
 slug: "q-k-v-matrices-transformer-attention"
 date: "2026-12-08"

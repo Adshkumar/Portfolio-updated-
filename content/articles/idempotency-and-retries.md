@@ -1,5 +1,5 @@
 ---
-title: "Idempotency, Retries, and Duplicate Processing"
+title: "Idempotency & Retries"
 description: "Design retryable APIs by pairing idempotency keys with durable request records, explicit states, bounded retention, and honest delivery guarantees."
 slug: "idempotency-and-retries"
 date: "2026-10-25"

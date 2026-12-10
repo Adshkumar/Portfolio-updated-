@@ -1,5 +1,5 @@
 ---
-title: "How LLMs Generate Text: Token Probabilities, Attention, and Decoding"
+title: "How LLMs Generate Text"
 description: "Learn how a language model assigns probabilities to the next token, combines those predictions into a sequence, uses causal attention, and turns scores into generated text."
 slug: "llm-token-probabilities-and-attention"
 date: "2026-11-18"

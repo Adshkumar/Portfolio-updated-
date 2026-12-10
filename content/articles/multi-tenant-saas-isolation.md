@@ -1,5 +1,5 @@
 ---
-title: "Multi-Tenant SaaS: Isolation, Quotas, and Noisy Neighbors"
+title: "Multi-Tenant SaaS Isolation"
 description: "Compare shared and dedicated tenant resources, trace tenant identity through a request, and design isolation boundaries that hold under load and failure."
 slug: "multi-tenant-saas-isolation"
 date: "2026-10-25"

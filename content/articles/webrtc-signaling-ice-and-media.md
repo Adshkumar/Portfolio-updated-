@@ -1,5 +1,5 @@
 ---
-title: "WebRTC Connections: Signaling, ICE, and Media Flow"
+title: "WebRTC: Signaling, ICE & Media"
 description: "Understand what WebRTC provides, what an application must build, and how SDP, ICE, DTLS, and SRTP fit into a peer connection."
 slug: "webrtc-signaling-ice-and-media"
 date: "2026-10-25"

@@ -1,5 +1,5 @@
 ---
-title: "TCP Internals: Socket Buffers, Sliding Windows, and Kernel Tuning"
+title: "TCP Socket Buffers & Sliding Windows"
 description: "How the Linux kernel manages TCP connections: socket queues, sliding windows, flow control, congestion avoidance, and high-throughput tuning."
 slug: "tcp-internals-socket-buffers-sliding-windows-tuning"
 date: "2026-10-26"

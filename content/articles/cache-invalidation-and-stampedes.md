@@ -1,5 +1,5 @@
 ---
-title: "Cache Invalidation, Stale Reads, and Cache Stampedes"
+title: "Cache Invalidation, Stale Reads & Stampedes"
 description: "Understand cache-aside behavior, stale data windows, stampede control, and how to recover when the cache or source of truth fails."
 slug: "cache-invalidation-and-stampedes"
 date: "2026-10-25"

@@ -1,5 +1,5 @@
 ---
-title: "How LLMs Really Work: From Tokens to Text"
+title: "How LLMs Work"
 description: "Follow a language model from tokenization through Transformer attention, next-token prediction, training, and inference—and understand what it can and cannot know."
 slug: "how-llms-really-work"
 date: "2026-11-02"

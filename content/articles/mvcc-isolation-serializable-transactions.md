@@ -1,5 +1,5 @@
 ---
-title: "MVCC and Transaction Isolation: From Snapshots to Serializable"
+title: "MVCC & Transaction Isolation"
 description: "Understand multi-version concurrency control, read and write conflicts, snapshot-isolation anomalies, serializable execution, and the operational costs of long-running transactions."
 slug: "mvcc-isolation-serializable-transactions"
 date: "2026-10-25"

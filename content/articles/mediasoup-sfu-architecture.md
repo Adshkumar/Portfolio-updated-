@@ -1,5 +1,5 @@
 ---
-title: "mediasoup SFU Architecture: Routers, Transports, Producers, and Consumers"
+title: "mediasoup SFU Architecture"
 description: "Learn mediasoup's server-side media model, how applications signal peers, and how publications become subscribed media streams."
 slug: "mediasoup-sfu-architecture"
 date: "2026-10-25"

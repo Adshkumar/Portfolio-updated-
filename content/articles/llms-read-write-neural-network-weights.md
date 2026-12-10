@@ -1,5 +1,5 @@
 ---
-title: "Weight-Space Programming: What It Is, How It Works, and When It Helps"
+title: "Programming LLM Weights"
 description: "A practical guide to weight-space programming: what neural-network weights are, how models can inspect or change them, why this can help, and how to check the results."
 slug: "llms-read-write-neural-network-weights"
 date: "2026-11-03"

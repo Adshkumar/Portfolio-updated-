@@ -1,5 +1,5 @@
 ---
-title: "API Evolution: Backward Compatibility and Safe Migrations"
+title: "API Evolution & Safe Migrations"
 description: "Reduce API and database migration risk with staged compatibility, bounded backfills, measured validation, and an explicit deprecation plan."
 slug: "api-evolution-and-safe-migrations"
 date: "2026-10-25"

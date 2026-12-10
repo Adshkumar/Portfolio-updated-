@@ -1,5 +1,5 @@
 ---
-title: "Linux System Internals: I/O Multiplexing, select, poll, and epoll"
+title: "Linux I/O Multiplexing: select, poll & epoll"
 description: "Understand Linux file descriptors and readiness notifications, then compare select, poll, and epoll and learn when each event-notification API fits."
 slug: "linux-system-internals-io-multiplexing-select-poll-epoll"
 date: "2026-10-26"

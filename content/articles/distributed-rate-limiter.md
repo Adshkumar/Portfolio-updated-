@@ -1,5 +1,5 @@
 ---
-title: "Designing a Distributed Rate Limiter"
+title: "Distributed Rate Limiting"
 description: "Compare token buckets and sliding windows, then reason about shared state, atomic admission, failure policy, and operational safeguards."
 slug: "distributed-rate-limiter"
 date: "2026-10-25"

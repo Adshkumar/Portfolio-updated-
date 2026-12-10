@@ -1,5 +1,5 @@
 ---
-title: "B-Trees and LSM Trees: Choosing a Storage Engine"
+title: "B-Trees vs. LSM Trees"
 description: "Follow a write from memory to disk, then compare read paths, write amplification, compaction, and the workloads each storage design favors."
 slug: "b-trees-and-lsm-trees"
 date: "2026-10-25"

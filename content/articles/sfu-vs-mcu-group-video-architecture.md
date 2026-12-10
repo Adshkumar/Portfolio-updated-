@@ -1,5 +1,5 @@
 ---
-title: "SFU vs. MCU: Choosing a Group Video Architecture"
+title: "SFU vs. MCU for Group Video"
 description: "Compare peer mesh, selective forwarding, and server-side media composition across bandwidth, latency, compute cost, and product requirements."
 slug: "sfu-vs-mcu-group-video-architecture"
 date: "2026-10-25"

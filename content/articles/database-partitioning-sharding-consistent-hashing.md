@@ -1,5 +1,5 @@
 ---
-title: "Database Partitioning, Sharding, and Consistent Hashing"
+title: "Database Sharding & Consistent Hashing"
 description: "Design data placement for growth: compare range and hash partitioning, understand consistent hashing's limits, and plan safe rebalancing, hot-key mitigation, and cross-shard queries."
 slug: "database-partitioning-sharding-consistent-hashing"
 date: "2026-10-25"

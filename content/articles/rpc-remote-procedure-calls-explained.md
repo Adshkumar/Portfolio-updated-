@@ -1,5 +1,5 @@
 ---
-title: "RPC Explained: Remote Procedure Calls from First Principles"
+title: "Remote Procedure Calls (RPC)"
 description: "Learn what an RPC is, how a local-looking function call crosses a network, and how serialization, deadlines, retries, and failures change the design."
 slug: "rpc-remote-procedure-calls-explained"
 date: "2026-11-02"

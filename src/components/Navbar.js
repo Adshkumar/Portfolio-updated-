@@ -14,19 +14,6 @@ const profileAbbr = {
   LeetCode: "LC",
 };
 
-const hoverColors = {
-  home: "#22d3ee",
-  resume: "#a78bfa",
-  articles: "#22d3ee",
-  github: "#ffffff",
-  linkedin: "#0a66c2",
-  twitter: "#ffffff",
-  instagram: "#e1306c",
-  medium: "#ffffff",
-  email: "#ea4335",
-  LeetCode: "#ffa116",
-};
-
 function hexToRgba(hex, alpha) {
   const h = hex.replace("#", "");
   const r = parseInt(h.slice(0, 2), 16);
@@ -39,6 +26,19 @@ export default function Navbar({ theme, onToggleTheme }) {
   const byPlatform = Object.fromEntries(
     socialLinks.map((s) => [s.platform, s])
   );
+  const accent = theme === "light" ? "#c2410c" : "#f26522";
+  const hoverColors = {
+    home: accent,
+    resume: "#a78bfa",
+    articles: accent,
+    github: "#ffffff",
+    linkedin: accent,
+    twitter: "#ffffff",
+    instagram: "#e1306c",
+    medium: "#ffffff",
+    email: "#ea4335",
+    LeetCode: "#ffa116",
+  };
 
   const dockRef = useRef(null);
   const itemRefs = useRef([]);
@@ -71,7 +71,7 @@ export default function Navbar({ theme, onToggleTheme }) {
       opacity: 1,
       color: itemColors.current[hoveredIndex] || "#ffffff",
     });
-  }, [hoveredIndex]);
+  }, [hoveredIndex, theme]);
 
   const registerItem = (i, color) => (el) => {
     itemRefs.current[i] = el;

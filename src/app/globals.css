@@ -12,7 +12,9 @@
   --border: #262626;
   --border-strong: #404040;
   --link: #ffffff;
-  --visitor-accent: #22d3ee;
+  --accent: #f26522;
+  --accent-hover: #ff8a52;
+  --visitor-accent: var(--accent);
   --dock-bg: rgba(20, 20, 20, 0.8);
   --primary-hover: #e5e5e5;
   --contribution-0: #161b22;
@@ -37,7 +39,9 @@
   --border: #e4e4e7;
   --border-strong: #a1a1aa;
   --link: #18181b;
-  --visitor-accent: #0e7490;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --visitor-accent: var(--accent);
   --dock-bg: rgba(255, 255, 255, 0.88);
   --primary-hover: #3f3f46;
   --contribution-0: #ebedf0;
@@ -201,9 +205,13 @@ strong {
   gap: 8px;
   margin-bottom: 10px;
   padding: 6px 11px 6px 8px;
-  border: 1px solid rgba(34, 211, 238, 0.24);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
   border-radius: 8px 999px 999px 8px;
-  background: linear-gradient(100deg, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.025));
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    color-mix(in srgb, var(--accent) 2.5%, transparent)
+  );
   color: var(--text-secondary);
   font-size: 0.68rem;
   font-weight: 650;
@@ -219,8 +227,8 @@ strong {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(34, 211, 238, 0.14);
-  color: #22d3ee;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.8rem;
   font-weight: 700;
@@ -229,7 +237,7 @@ strong {
 
 @keyframes heroPromptPulse {
   50% {
-    box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 35%, transparent);
   }
 }
 
@@ -1107,8 +1115,8 @@ a.cred:hover {
   align-items: center;
   justify-content: center;
   border-radius: 7px;
-  background: rgba(34, 211, 238, 0.12);
-  color: #22d3ee;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -1196,7 +1204,7 @@ a.cred:hover {
 }
 
 .caseStudyArchitectureArrow i {
-  color: #22d3ee;
+  color: var(--accent);
   font-size: 0.72rem;
 }
 
@@ -1243,7 +1251,7 @@ a.cred:hover {
 }
 
 .caseStudyArchitectureBranchPath i {
-  color: #22d3ee;
+  color: var(--accent);
   font-size: 0.65rem;
 }
 
@@ -2214,15 +2222,15 @@ a.cred:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #f26522;
+  color: var(--accent);
 }
 
 .footerRssLink i {
-  color: #f26522;
+  color: var(--accent);
 }
 
 .footerRssLink:hover {
-  color: #d94f12;
+  color: var(--accent-hover);
 }
 
 /* ===== Floating Dock ===== */
@@ -2246,7 +2254,7 @@ a.cred:hover {
 .dockHighlight {
   position: absolute;
   border-radius: 999px;
-  background: rgba(34, 211, 238, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   pointer-events: none;
   transition: left 0.3s ease, top 0.3s ease, width 0.3s ease,
     height 0.3s ease, opacity 0.2s ease;
@@ -2292,7 +2300,7 @@ a.cred:hover {
 .articlesPage button:focus-visible,
 .articlesPage input:focus-visible,
 .articlesPage select:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -2477,7 +2485,7 @@ a.cred:hover {
 }
 
 .themePullButton:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 999px;
 }
@@ -2611,7 +2619,7 @@ a.cred:hover {
 
 .articlesEyebrow {
   margin-bottom: 8px;
-  color: #22d3ee;
+  color: var(--accent);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -2641,12 +2649,12 @@ a.cred:hover {
   align-items: center;
   gap: 7px;
   margin-top: 14px;
-  color: #f26522;
+  color: var(--accent);
   font-size: 0.88rem;
 }
 
 .articlesFeedLink:hover {
-  color: #d94f12;
+  color: var(--accent-hover);
 }
 
 .articleListing > h2 {
@@ -2704,7 +2712,7 @@ a.cred:hover {
 }
 
 .articleSearchField:focus-within {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -2841,7 +2849,7 @@ a.cred:hover {
 }
 
 .articleTimelineTitle:hover {
-  color: #22d3ee;
+  color: var(--accent);
 }
 
 .articleTimelineReadingTime {
@@ -2885,7 +2893,7 @@ a.cred:hover {
 }
 
 .articleAuthorActions .heroResume:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -2971,7 +2979,7 @@ a.cred:hover {
 }
 
 .articleTocMobile summary:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -3074,9 +3082,9 @@ a.cred:hover {
 }
 
 .articleProse a {
-  color: #22d3ee;
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, #22d3ee 45%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   text-underline-offset: 3px;
 }
 
@@ -3152,7 +3160,7 @@ a.cred:hover {
 
 .articleProse blockquote {
   padding: 3px 0 3px 16px;
-  border-left: 3px solid #22d3ee;
+  border-left: 3px solid var(--accent);
   color: var(--text-secondary);
 }
 
@@ -3195,7 +3203,7 @@ a.cred:hover {
 }
 
 .articleProse .articleImageButton:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -3355,7 +3363,7 @@ a.cred:hover {
 }
 
 .articleImageViewerClose:focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 

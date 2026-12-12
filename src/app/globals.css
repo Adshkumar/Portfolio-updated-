@@ -2296,6 +2296,7 @@ a.cred:hover {
 
 .dockItem:focus-visible,
 .articlePage a:focus-visible,
+.articlePage button:focus-visible,
 .articlesPage a:focus-visible,
 .articlesPage button:focus-visible,
 .articlesPage input:focus-visible,
@@ -2727,7 +2728,89 @@ a.cred:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+  margin: 0;
+}
+
+.articleMetaActions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 14px;
+}
+
+.articleShare {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.articleShareButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 29px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.articleShareButton:hover,
+.articleShareButton[aria-expanded="true"] {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.articleShareButton i {
+  font-size: 0.75rem;
+}
+
+.articleShareMenu {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  top: calc(100% + 8px);
+  display: grid;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.articleShareMenu a,
+.articleShareMenu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.78rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.articleShareMenu a:hover,
+.articleShareMenu button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.articleShareMenu i {
+  width: 15px;
+  text-align: center;
 }
 
 .articleTag {
@@ -3532,9 +3615,12 @@ a.cred:hover {
     gap: 5px 10px;
   }
 
+  .articleMetaActions {
+    margin-top: 10px;
+  }
+
   .articleTagList {
     gap: 6px;
-    margin-top: 10px;
   }
 
   .articleBreadcrumbs {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleAuthorHeader from "@/components/ArticleAuthorHeader";
 import ArticleProse from "@/components/ArticleProse";
+import ArticleShare from "@/components/ArticleShare";
 import ThemeNavbar from "@/components/ThemeNavbar";
 import {
   getPublishedArticles,
@@ -91,10 +92,13 @@ export default async function ArticlePage({ params }) {
               )}
               <span>{readingTime} min read</span>
             </div>
-            <div className="articleTagList">
-              {details.tags.map((tag) => (
-                <a key={tag} href={`/articles?tag=${encodeURIComponent(tag)}`} className="articleTag">{tag}</a>
-              ))}
+            <div className="articleMetaActions">
+              <div className="articleTagList">
+                {details.tags.map((tag) => (
+                  <a key={tag} href={`/articles?tag=${encodeURIComponent(tag)}`} className="articleTag">{tag}</a>
+                ))}
+              </div>
+              <ArticleShare title={details.title} description={details.description} />
             </div>
           </header>
 

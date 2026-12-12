@@ -77,11 +77,15 @@ export default function ArticleShare({ title, description }) {
         type="button"
         className="articleShareButton"
         onClick={handleShare}
+        aria-label={status || "Share article"}
+        title={status || "Share article"}
         aria-expanded={open}
         aria-haspopup="menu"
       >
         <i className="fas fa-share-nodes" aria-hidden="true"></i>
-        <span>{status || "Share"}</span>
+        <span className="articleShareButtonLabel" aria-live="polite">
+          {status || "Share"}
+        </span>
       </button>
       {open && (
         <div className="articleShareMenu" role="menu" aria-label="Share article">

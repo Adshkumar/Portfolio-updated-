@@ -91,6 +91,7 @@ export default async function ArticlePage({ params }) {
                 </time>
               )}
               <span>{readingTime} min read</span>
+              <ArticleShare title={details.title} description={details.description} />
             </div>
             <div className="articleMetaActions">
               <div className="articleTagList">
@@ -98,7 +99,6 @@ export default async function ArticlePage({ params }) {
                   <a key={tag} href={`/articles?tag=${encodeURIComponent(tag)}`} className="articleTag">{tag}</a>
                 ))}
               </div>
-              <ArticleShare title={details.title} description={details.description} />
             </div>
           </header>
 

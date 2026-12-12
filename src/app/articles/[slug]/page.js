@@ -73,7 +73,10 @@ export default async function ArticlePage({ params }) {
             <span aria-current="page">{details.title}</span>
           </nav>
           <header className="articleHeader">
-            <p className="articlesEyebrow">{details.category}</p>
+            <div className="articleHeaderUtility">
+              <p className="articlesEyebrow">{details.category}</p>
+              <ArticleShare title={details.title} description={details.description} />
+            </div>
             <h1>{details.title}</h1>
             <p className="articleDescription">{details.description}</p>
             <div className="articleByline">
@@ -91,7 +94,6 @@ export default async function ArticlePage({ params }) {
                 </time>
               )}
               <span>{readingTime} min read</span>
-              <ArticleShare title={details.title} description={details.description} />
             </div>
             <div className="articleMetaActions">
               <div className="articleTagList">

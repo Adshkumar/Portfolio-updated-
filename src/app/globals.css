@@ -3002,6 +3002,18 @@ a.cred:hover {
   border-bottom: 1px solid var(--border);
 }
 
+.articleHeaderUtility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.articleHeaderUtility .articlesEyebrow {
+  margin: 0;
+}
+
 .articleHeader h1 {
   max-width: 23ch;
   font-size: clamp(1.8rem, 6vw, 2.5rem);
@@ -3610,17 +3622,13 @@ a.cred:hover {
     gap: 5px 10px;
   }
 
-  .articleByline .articleShare {
-    margin-left: auto;
-  }
-
   .articleShareButton {
     width: auto;
     height: auto;
-    min-height: 34px;
+    min-height: 32px;
     justify-content: center;
     gap: 7px;
-    padding: 6px 11px;
+    padding: 5px 10px;
     border-radius: 999px;
     font-size: 0.74rem;
   }

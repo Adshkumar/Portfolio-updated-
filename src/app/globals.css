@@ -2218,6 +2218,26 @@ a.cred:hover {
   text-align: center;
 }
 
+.footerSupportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.footerSupportLink:hover {
+  border-color: var(--accent-hover);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent-hover);
+}
+
 .footerRssLink {
   display: inline-flex;
   align-items: center;

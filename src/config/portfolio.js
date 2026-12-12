@@ -16,6 +16,7 @@ export const siteConfig = {
     "Software Engineer making the complex feel simple—and the useful feel exceptional.",
   resumeLink: "/Adarsh-Kumar-Resume.pdf?v=20261128",
   mediumUrl: "https://medium.com/@adarsh99733207",
+  supportLink: "https://buymeacoffee.com/adarshdevon",
 };
 
 export const contactInfo = {

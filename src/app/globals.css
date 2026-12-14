@@ -276,7 +276,7 @@ strong {
   align-self: flex-end;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 @media (max-width: 480px) {
@@ -303,7 +303,7 @@ strong {
 
   .heroActions {
     align-self: flex-start;
-    gap: 8px;
+    gap: 6px;
   }
 }
 
@@ -406,6 +406,19 @@ strong {
 @media (min-width: 640px) {
   .heroActions {
     align-self: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroMoreDropdown {
+    min-width: 148px;
+    padding: 5px;
+    border-radius: 9px;
+  }
+
+  .heroMoreLink {
+    padding: 7px 9px;
+    font-size: 0.8rem;
   }
 }
 
@@ -3129,7 +3142,7 @@ a.cred:hover {
 }
 
 .articleAuthorActions {
-  gap: 4px;
+  gap: 2px;
 }
 
 .articleAuthorActions .heroResume:focus-visible {
@@ -3843,7 +3856,7 @@ a.cred:hover {
 
 @media (max-width: 480px) {
   .articleAuthorActions {
-    gap: 2px;
+    gap: 1px;
   }
 }
 

@@ -9,8 +9,16 @@ export const metadata = {
   alternates: { canonical: `${siteConfig.url}/papershelf` },
 };
 
-const PAPER_URL =
-  "https://drive.google.com/file/d/120zrm63AxpWXNHCoY9aOo45mem_zrOcl/view?usp=sharing";
+const PAPERS = [
+  {
+    title: "Real-time Data Infrastructure at Uber",
+    url: "https://drive.google.com/file/d/120zrm63AxpWXNHCoY9aOo45mem_zrOcl/view?usp=sharing",
+  },
+  {
+    title: "Transformers and Pretraining of LLMs",
+    url: "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+  },
+];
 
 export default function PapershelfPage() {
   return (
@@ -32,28 +40,30 @@ export default function PapershelfPage() {
 
         <section className="paperShelfSection" aria-labelledby="papers-i-read">
           <h2 id="papers-i-read">Papers I Read</h2>
-          <div className="paperShelfCount">1 paper</div>
+          <div className="paperShelfCount">
+            {PAPERS.length} {PAPERS.length === 1 ? "paper" : "papers"}
+          </div>
 
           <ol className="paperShelfList">
-            <li>
-              <a
-                className="paperShelfRow"
-                href={PAPER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="paperShelfTitle">
-                  Real-time Data Infrastructure at Uber
-                </span>
-                <span className="paperShelfPdf">
-                  PDF
-                  <i
-                    className="fas fa-arrow-up-right-from-square"
-                    aria-hidden="true"
-                  ></i>
-                </span>
-              </a>
-            </li>
+            {PAPERS.map((paper) => (
+              <li key={paper.url}>
+                <a
+                  className="paperShelfRow"
+                  href={paper.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="paperShelfTitle">{paper.title}</span>
+                  <span className="paperShelfPdf">
+                    PDF
+                    <i
+                      className="fas fa-arrow-up-right-from-square"
+                      aria-hidden="true"
+                    ></i>
+                  </span>
+                </a>
+              </li>
+            ))}
           </ol>
         </section>
       </main>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/config/portfolio";
 import GistContent from "@/components/GistContent";
+import MoreMenu from "@/components/MoreMenu";
 
 export default function Hero({ initialBlogOpen = false }) {
   const [blogOpen, setBlogOpen] = useState(initialBlogOpen);
@@ -95,6 +96,7 @@ export default function Hero({ initialBlogOpen = false }) {
             <i className="fas fa-file-alt" style={{ fontSize: "1.25rem" }}></i>
           </a>
         )}
+        <MoreMenu />
       </div>
 
       {blogOpen && (

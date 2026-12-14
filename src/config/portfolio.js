@@ -80,6 +80,10 @@ export const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
+export const moreLinks = [
+  { href: "/papershelf", label: "Papershelf" },
+];
+
 export const aboutStats = [
   // { number: "2+", label: "Years of Experience", link: "https://github.com/Adshkumar" },
   {

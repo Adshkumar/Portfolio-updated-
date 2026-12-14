@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/portfolio";
+import MoreMenu from "@/components/MoreMenu";
 
 export default function ArticleAuthorHeader() {
   return (
@@ -51,6 +52,7 @@ export default function ArticleAuthorHeader() {
             <i className="fas fa-file-alt" style={{ fontSize: "1.25rem" }} aria-hidden="true"></i>
           </a>
         )}
+        <MoreMenu />
       </div>
     </header>
   );

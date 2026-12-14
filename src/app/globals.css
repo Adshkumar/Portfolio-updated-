@@ -326,6 +326,83 @@ strong {
   background: var(--surface);
 }
 
+.heroMoreMenu {
+  position: relative;
+}
+
+.heroMoreTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--transition), background var(--transition);
+}
+
+.heroMoreTrigger::-webkit-details-marker {
+  display: none;
+}
+
+.heroMoreTrigger:hover,
+.heroMoreMenu[open] .heroMoreTrigger {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.heroMoreTrigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.heroMoreTrigger i {
+  font-size: 1.15rem;
+  transition: transform var(--transition);
+}
+
+.heroMoreTrigger i:last-child {
+  font-size: 0.58rem;
+}
+
+.heroMoreMenu[open] .heroMoreTrigger i:last-child {
+  transform: rotate(180deg);
+}
+
+.heroMoreDropdown {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  min-width: 172px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.heroMoreLink {
+  padding: 9px 11px;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 550;
+  transition: color var(--transition), background var(--transition);
+}
+
+.heroMoreLink:hover,
+.heroMoreLink:focus-visible {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
 @media (min-width: 640px) {
   .heroActions {
     align-self: auto;
@@ -2676,6 +2753,71 @@ a.cred:hover {
 
 .articlesFeedLink:hover {
   color: var(--accent-hover);
+}
+
+.paperShelfSection {
+  margin-top: 38px;
+}
+
+.paperShelfSection h2 {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.paperShelfCount {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.paperShelfList {
+  display: grid;
+  margin-top: 12px;
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.paperShelfRow {
+  display:flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.paperShelfRow:hover,
+.paperShelfRow:focus-visible {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.paperShelfRow:hover .paperShelfTitle,
+.paperShelfRow:focus-visible .paperShelfTitle {
+  color: var(--accent);
+}
+
+.paperShelfTitle {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.paperShelfPdf {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.paperShelfRow:hover .paperShelfPdf {
+  color: var(--accent);
 }
 
 .articleListing > h2 {

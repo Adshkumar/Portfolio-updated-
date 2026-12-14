@@ -303,7 +303,13 @@ strong {
 
   .heroActions {
     align-self: flex-start;
-    gap: 6px;
+    gap: 0;
+  }
+
+  .heroActions > .heroResume,
+  .heroActions > .heroMoreMenu > .heroMoreTrigger {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -3856,7 +3862,7 @@ a.cred:hover {
 
 @media (max-width: 480px) {
   .articleAuthorActions {
-    gap: 1px;
+    gap: 0;
   }
 }
 

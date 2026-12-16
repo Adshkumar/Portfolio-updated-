@@ -98,20 +98,6 @@
       ]
     },
     {
-      "company": "AKM Techie",
-      "role": "Intern Web Developer",
-      "duration": "June 2025 – July 2025",
-      "type": "India",
-      "tech": "HTML • CSS • JavaScript • Responsive Design • UI/UX",
-      "articleLink": "/experience/akm-techie",
-      "githubLink": "https://github.com/Adshkumar/Dtest",
-      "highlights": [
-        "Developed DTEST, a responsive multi-page website featuring an admin dashboard, client portal, and service pages.",
-        "Created consistent, custom-styled interfaces and interactive experiences for contact forms and service demonstrations.",
-        "Built dynamic business statistics displays and refined layouts to work across devices."
-      ]
-    },
-    {
       "company": "Finance Tracker",
       "role": "Full-Stack Mobile Project",
       "type": "Personal Project",
@@ -124,6 +110,20 @@
         "Integrated Gemini AI for receipt scanning, voice-based transaction entry, and conversational spending assistance.",
         "Implemented Clerk authentication with Supabase and PostgreSQL, including row-level security for user financial data.",
         "Added transaction search and analytics, Excel export, account management, and biometric or PIN-based app locking."
+      ]
+    },
+    {
+      "company": "AKM Techie",
+      "role": "Intern Web Developer",
+      "duration": "June 2025 – July 2025",
+      "type": "India",
+      "tech": "HTML • CSS • JavaScript • Responsive Design • UI/UX",
+      "articleLink": "/experience/akm-techie",
+      "githubLink": "https://github.com/Adshkumar/Dtest",
+      "highlights": [
+        "Developed DTEST, a responsive multi-page website featuring an admin dashboard, client portal, and service pages.",
+        "Created consistent, custom-styled interfaces and interactive experiences for contact forms and service demonstrations.",
+        "Built dynamic business statistics displays and refined layouts to work across devices."
       ]
     },
     {

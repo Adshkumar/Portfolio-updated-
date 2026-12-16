@@ -138,22 +138,6 @@ export const experiences = [
     ],
   },
   {
-    company: "AKM Techie",
-    role: "Intern Web Developer",
-    duration: "June 2025 – July 2025",
-    type: "India",
-    tech: "HTML • CSS • JavaScript • Responsive Design • UI/UX",
-    logo: null,
-    articleLink: "/experience/akm-techie",
-    // proofLink: "https://dtest-inky.vercel.app/",
-    githubLink: "https://github.com/Adshkumar/Dtest",
-    points: [
-      "Developed DTEST, a responsive multi-page website featuring an <strong>admin dashboard</strong>, client portal, and service pages.",
-      "Created consistent, custom-styled interfaces and interactive experiences for contact forms and service demonstrations.",
-      "Built dynamic business statistics displays and refined layouts to work across devices.",
-    ],
-  },
-  {
     company: "Finance Tracker",
     role: "Full-Stack Mobile Project",
     type: "Personal Project",
@@ -167,6 +151,22 @@ export const experiences = [
       "Integrated Gemini AI for <strong>receipt scanning</strong>, <strong>voice-based transaction entry</strong>, and conversational spending assistance.",
       "Implemented Clerk authentication with Supabase and PostgreSQL, including <strong>row-level security</strong> for user financial data.",
       "Added transaction search and analytics, Excel export, and biometric or PIN-based app locking.",
+    ],
+  },
+  {
+    company: "AKM Techie",
+    role: "Intern Web Developer",
+    duration: "June 2025 – July 2025",
+    type: "India",
+    tech: "HTML • CSS • JavaScript • Responsive Design • UI/UX",
+    logo: null,
+    articleLink: "/experience/akm-techie",
+    // proofLink: "https://dtest-inky.vercel.app/",
+    githubLink: "https://github.com/Adshkumar/Dtest",
+    points: [
+      "Developed DTEST, a responsive multi-page website featuring an <strong>admin dashboard</strong>, client portal, and service pages.",
+      "Created consistent, custom-styled interfaces and interactive experiences for contact forms and service demonstrations.",
+      "Built dynamic business statistics displays and refined layouts to work across devices.",
     ],
   },
   {
@@ -232,6 +232,7 @@ export const experiences = [
       "Added separate Dockerfiles for the backend and frontend, plus Docker Compose to run the application services together.",
     ],
   },
+  /*
   {
     company: "AI Interview Platform",
     role: "Full-Stack Product",
@@ -248,6 +249,7 @@ export const experiences = [
       "Containerized the frontend and backend with separate Dockerfiles for isolated Node.js runtime environments.",
     ],
   },
+  */
   {
     company: "Uber Clone",
     role: "API & System Design",

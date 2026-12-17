@@ -145,7 +145,7 @@ visitor-counter/    Cloudflare Worker and Durable Object
 
 ## Contact
 
-- Email: [adarsh99733207@gmail.com](mailto:adarsh99733207@gmail.com)
+- Email: [adarshkr.me62@gmail.com](mailto:adarshkr.me62@gmail.com)
 - LinkedIn: [Adarsh Kumar](https://www.linkedin.com/in/adarsh-kumar62041/)
 - GitHub: [@Adshkumar](https://github.com/Adshkumar)
 - LeetCode: [Adarsh_kumar62041](https://leetcode.com/u/Adarsh_kumar62041/)

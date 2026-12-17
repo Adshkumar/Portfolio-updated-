@@ -20,7 +20,7 @@ export const siteConfig = {
 };
 
 export const contactInfo = {
-  email: "adarsh99733207@gmail.com",
+  email: "adarshkr.me62@gmail.com",
 };
 
 export const socialLinks = [
@@ -56,7 +56,7 @@ export const socialLinks = [
   },
   {
     platform: "email",
-    url: "mailto:adarsh99733207@gmail.com",
+    url: "mailto:adarshkr.me62@gmail.com",
     icon: "fas fa-envelope",
     label: "Email",
   },

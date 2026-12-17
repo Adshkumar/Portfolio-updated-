@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const counterUrl = process.env.NEXT_PUBLIC_VISITOR_COUNTER_URL;
 const visitorIdKey = "portfolio-visitor-id:v1";
 const refreshIntervalMs = 10_000;
+const insightsUpdateEvent = "portfolio-insights-updated";
 
-async function readCounterTotal(response) {
+async function readCounterResponse(response) {
   if (!response.ok) {
     throw new Error(`Visitor counter returned HTTP ${response.status}`);
   }
@@ -16,7 +18,11 @@ async function readCounterTotal(response) {
     throw new Error("Visitor counter returned an invalid total");
   }
 
-  return data.total;
+  return data;
+}
+
+function publishInsights(data) {
+  window.dispatchEvent(new CustomEvent(insightsUpdateEvent, { detail: data }));
 }
 
 function createVisitorId() {
@@ -31,12 +37,14 @@ function createVisitorId() {
 
 export default function VisitorCounter() {
   const [isExpanded, setIsExpanded] = useState(false);
+  const pathname = usePathname() || "/";
+  const lastTrackedPathRef = useRef(null);
   const [result, setResult] = useState({
     status: counterUrl ? "loading" : "unconfigured",
     total: null,
   });
 
-  const loadCount = useCallback(() => {
+  const loadCount = useCallback((path) => {
     if (!counterUrl) return Promise.resolve();
 
     return Promise.resolve()
@@ -50,12 +58,15 @@ export default function VisitorCounter() {
         return fetch(counterUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ visitorId }),
+          body: JSON.stringify({ visitorId, path }),
           cache: "no-store",
         });
       })
-      .then(readCounterTotal)
-      .then((total) => setResult({ status: "ready", total }))
+      .then(readCounterResponse)
+      .then((data) => {
+        setResult({ status: "ready", total: data.total });
+        publishInsights(data);
+      })
       .catch((error) => {
         console.error("Unable to load the portfolio visitor count", error);
         setResult({ status: "error", total: null });
@@ -67,11 +78,15 @@ export default function VisitorCounter() {
 
     try {
       const response = await fetch(counterUrl, { cache: "no-store" });
-      const total = await readCounterTotal(response);
+      const data = await readCounterResponse(response);
       setResult((current) => ({
         status: "ready",
-        total: current.total === null ? total : Math.max(current.total, total),
+        total:
+          current.total === null
+            ? data.total
+            : Math.max(current.total, data.total),
       }));
+      publishInsights(data);
     } catch (error) {
       console.error("Unable to refresh the portfolio visitor count", error);
       setResult((current) =>
@@ -86,7 +101,12 @@ export default function VisitorCounter() {
   }, [loadCount]);
 
   useEffect(() => {
-    loadCount();
+    if (lastTrackedPathRef.current === pathname) return;
+    lastTrackedPathRef.current = pathname;
+    loadCount(pathname);
+  }, [loadCount, pathname]);
+
+  useEffect(() => {
     const intervalId = window.setInterval(refreshCount, refreshIntervalMs);
     const refreshWhenVisible = () => {
       if (document.visibilityState === "visible") refreshCount();
@@ -97,7 +117,7 @@ export default function VisitorCounter() {
       window.clearInterval(intervalId);
       document.removeEventListener("visibilitychange", refreshWhenVisible);
     };
-  }, [loadCount, refreshCount]);
+  }, [refreshCount]);
 
   const message =
     result.status === "ready"

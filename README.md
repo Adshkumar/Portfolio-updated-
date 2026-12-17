@@ -105,7 +105,7 @@ Only articles with `published: true` are included in generated public routes and
 
 The GitHub Pages workflows build the project on pushes to `main` and publish the `out/` directory. They pass the repository Actions variable `VISITOR_COUNTER_URL` into the build as `NEXT_PUBLIC_VISITOR_COUNTER_URL`. If the counter is not deployed, the variable can be omitted.
 
-### Visitor counter
+### Visitor counter and insights
 
 Deploy the Worker from the repository root:
 
@@ -116,7 +116,7 @@ npx wrangler@latest deploy --config visitor-counter/wrangler.toml
 
 Set `VISITOR_COUNTER_URL` in the repository’s Actions variables to the deployed endpoint ending in `/count`. For local development, use the same endpoint in `.env.local` as shown above. The Worker’s `ALLOWED_ORIGINS` list is configured in [`visitor-counter/wrangler.toml`](./visitor-counter/wrangler.toml); update and redeploy it if the site’s origin changes.
 
-The counter stores a hash of the browser-generated identifier rather than the identifier itself. It does not collect names or email addresses. Clearing local storage or using another browser creates a new identifier. This is a lightweight unique-browser counter, not a fraud-resistant analytics system; a caller can fabricate identifiers, and Cloudflare may process normal connection metadata to deliver the service.
+The counter stores a hash of the browser-generated identifier rather than the identifier itself. It does not collect names or email addresses. Clearing local storage or using another browser creates a new identifier. The footer shows public, seven-day totals and popular internal pages. For this report, daily visitor hashes and aggregated page counts are retained for 30 days; page paths are not connected to individual visitor hashes, and the app does not collect IP addresses, user agents, referrers, or individual browsing trails. The lifetime unique-browser counter retains its hashes. This is a lightweight analytics system, not a fraud-resistant one; a caller can fabricate identifiers, and Cloudflare may process normal connection metadata to deliver the service.
 
 ### GitHub commit activity
 

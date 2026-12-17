@@ -12,119 +12,18 @@ const { default: worker, VisitorCounter } = await import(
 
 function createCounter() {
   const visitorHashes = new Set();
-  const dailyVisitors = new Map();
-  const dailyPageViews = new Map();
   let total = 0;
   const sql = {
-    exec(query, ...params) {
+    exec(query, visitorHash) {
       if (query.startsWith("INSERT OR IGNORE INTO visitors")) {
-        const [visitorHash] = params;
         if (!visitorHashes.has(visitorHash)) {
           visitorHashes.add(visitorHash);
           total += 1;
         }
       }
 
-      if (query.startsWith("INSERT OR IGNORE INTO daily_visitors")) {
-        const [visitDate, visitorHash] = params;
-        dailyVisitors.set(`${visitDate}|${visitorHash}`, { visitDate, visitorHash });
-      }
-
-      if (query.startsWith("INSERT INTO daily_page_views")) {
-        const [visitDate, path] = params;
-        const key = `${visitDate}|${path}`;
-        const current = dailyPageViews.get(key);
-        dailyPageViews.set(key, {
-          visitDate,
-          path,
-          pageViews: (current?.pageViews || 0) + 1,
-        });
-      }
-
-      if (query.startsWith("DELETE FROM daily_visitors")) {
-        const [retentionStart] = params;
-        for (const [key, visitor] of dailyVisitors) {
-          if (visitor.visitDate < retentionStart) dailyVisitors.delete(key);
-        }
-      }
-
-      if (query.startsWith("DELETE FROM daily_page_views")) {
-        const [retentionStart] = params;
-        for (const [key, page] of dailyPageViews) {
-          if (page.visitDate < retentionStart) dailyPageViews.delete(key);
-        }
-      }
-
       if (query.startsWith("SELECT total FROM visitor_total")) {
         return { toArray: () => [{ total }] };
-      }
-
-      if (query.startsWith("SELECT COUNT(DISTINCT visitor_hash)")) {
-        const [since] = params;
-        const visitors = new Set(
-          [...dailyVisitors.values()]
-            .filter(({ visitDate }) => visitDate >= since)
-            .map(({ visitorHash }) => visitorHash)
-        );
-        return { toArray: () => [{ visitors: visitors.size }] };
-      }
-
-      if (query.startsWith("SELECT COALESCE(SUM(page_views)")) {
-        const [since] = params;
-        const pageViews = [...dailyPageViews.values()]
-          .filter(({ visitDate }) => visitDate >= since)
-          .reduce((sum, page) => sum + page.pageViews, 0);
-        return { toArray: () => [{ page_views: pageViews }] };
-      }
-
-      if (query.startsWith("SELECT visit_date, COUNT(*)")) {
-        const [since] = params;
-        const counts = new Map();
-        for (const { visitDate } of dailyVisitors.values()) {
-          if (visitDate >= since) counts.set(visitDate, (counts.get(visitDate) || 0) + 1);
-        }
-        return {
-          toArray: () =>
-            [...counts].map(([visit_date, visitors]) => ({ visit_date, visitors })),
-        };
-      }
-
-      if (query.startsWith("SELECT visit_date, SUM(page_views)")) {
-        const [since] = params;
-        const counts = new Map();
-        for (const { visitDate, pageViews } of dailyPageViews.values()) {
-          if (visitDate >= since) {
-            counts.set(visitDate, (counts.get(visitDate) || 0) + pageViews);
-          }
-        }
-        return {
-          toArray: () =>
-            [...counts].map(([visit_date, page_views]) => ({
-              visit_date,
-              page_views,
-            })),
-        };
-      }
-
-      if (query.startsWith("SELECT path, SUM(page_views)")) {
-        const [since] = params;
-        const counts = new Map();
-        for (const { visitDate, path, pageViews } of dailyPageViews.values()) {
-          if (visitDate >= since) {
-            counts.set(path, (counts.get(path) || 0) + pageViews);
-          }
-        }
-        return {
-          toArray: () =>
-            [...counts]
-              .map(([path, page_views]) => ({ path, page_views }))
-              .sort(
-                (left, right) =>
-                  right.page_views - left.page_views ||
-                  left.path.localeCompare(right.path)
-              )
-              .slice(0, 8),
-        };
       }
 
       return { toArray: () => [] };
@@ -152,10 +51,7 @@ function makeRequest(visitorId, options = {}) {
 
   if (options.method !== "OPTIONS" && options.method !== "GET") {
     headers.set("Content-Type", "application/json");
-    init.body = JSON.stringify({
-      visitorId,
-      ...(options.path === undefined ? {} : { path: options.path }),
-    });
+    init.body = JSON.stringify({ visitorId });
   }
 
   return new Request("https://counter.example/count", init);
@@ -187,34 +83,6 @@ test("returns the latest total to open visitors without counting them again", as
   assert.equal((await refresh.json()).total, 2);
 });
 
-test("reports unique visitors, daily page views, and popular pages", async () => {
-  const { env } = createCounter();
-  const firstVisitor = "00000000-0000-4000-8000-000000000001";
-  const secondVisitor = "00000000-0000-4000-8000-000000000002";
-
-  await worker.fetch(makeRequest(firstVisitor, { path: "/" }), env);
-  await worker.fetch(makeRequest(firstVisitor, { path: "/articles" }), env);
-  await worker.fetch(makeRequest(firstVisitor, { path: "/" }), env);
-  await worker.fetch(makeRequest(secondVisitor, { path: "/articles" }), env);
-
-  const response = await worker.fetch(
-    makeRequest(null, { method: "GET" }),
-    env
-  );
-  const { total, insights } = await response.json();
-
-  assert.equal(total, 2);
-  assert.equal(insights.visitors, 2);
-  assert.equal(insights.pageViews, 4);
-  assert.equal(insights.days.length, 7);
-  assert.equal(insights.days[6].visitors, 2);
-  assert.equal(insights.days[6].pageViews, 4);
-  assert.deepEqual(insights.popularPages, [
-    { path: "/", pageViews: 2 },
-    { path: "/articles", pageViews: 2 },
-  ]);
-});
-
 test("rejects invalid visitor IDs and unapproved origins", async () => {
   const { env } = createCounter();
 
@@ -225,28 +93,9 @@ test("rejects invalid visitor IDs and unapproved origins", async () => {
     }),
     env
   );
-  const invalidPath = await worker.fetch(
-    makeRequest("00000000-0000-4000-8000-000000000001", {
-      path: "//unexpected.example",
-    }),
-    env
-  );
-  const nullPayload = await worker.fetch(
-    new Request("https://counter.example/count", {
-      method: "POST",
-      headers: {
-        Origin: "https://adshkumar.is-a.dev",
-        "Content-Type": "application/json",
-      },
-      body: "null",
-    }),
-    env
-  );
 
   assert.equal(invalidId.status, 400);
   assert.equal(invalidOrigin.status, 403);
-  assert.equal(invalidPath.status, 400);
-  assert.equal(nullPayload.status, 400);
 });
 
 test("answers allowed CORS preflight requests", async () => {

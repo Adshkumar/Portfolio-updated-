@@ -1,12 +1,10 @@
 import { siteConfig } from "@/config/portfolio";
-import VisitorInsights from "@/components/VisitorInsights";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="footer">
-      <VisitorInsights />
       <p>
         © {currentYear} {siteConfig.name}
       </p>

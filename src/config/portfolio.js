@@ -347,6 +347,11 @@ export const achievements = [
     title: "Full-Stack Projects",
     desc: "Delivered 6+ full-stack projects featuring real-time functionality and production-ready implementations.",
   },
+  {
+    rank: "College Activities",
+    title: "College Tech Events",
+    desc: "Participated in college-organized technical events, exploring new technologies, collaborating with peers, and strengthening practical problem-solving skills.",
+  },
 ];
 
 export const skillCategories = [

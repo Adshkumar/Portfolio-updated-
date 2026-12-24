@@ -82,7 +82,6 @@ export const navLinks = [
 
 export const moreLinks = [
   { href: "/papershelf", label: "Papershelf" },
-  { href: "/talks", label: "Talks" },
 ];
 
 export const aboutStats = [

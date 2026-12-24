@@ -10,42 +10,14 @@ import {
   Hero,
   Skills,
 } from "@/components";
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
+import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import ThemeNavbar from "@/components/ThemeNavbar";
 import {
   getServerThemeSnapshot,
   getThemeSnapshot,
   subscribeToTheme,
 } from "@/lib/theme";
-
-/**
- * Custom hook for scroll reveal animations
- */
-function useScrollReveal() {
-  useEffect(() => {
-    const revealElements = document.querySelectorAll(".reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    );
-
-    revealElements.forEach((element) => observer.observe(element));
-
-    return () => {
-      revealElements.forEach((element) => observer.unobserve(element));
-    };
-  }, []);
-}
 
 function ThemeActivity() {
   const theme = useSyncExternalStore(
@@ -58,11 +30,10 @@ function ThemeActivity() {
 }
 
 export default function Home({ initialBlogOpen = false }) {
-  useScrollReveal();
-
   return (
     <div className="page homePage">
       <main className="container">
+        <ScrollRevealObserver />
         <Hero initialBlogOpen={initialBlogOpen} />
         <About />
         <Experience />

@@ -4189,20 +4189,24 @@ a.cred:hover {
   transform: none;
 }
 
-.homePage .reveal {
+.homePage .reveal,
+.talksPage .reveal {
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.homePage .reveal.active {
+.homePage .reveal.active,
+.talksPage .reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .homePage .reveal,
-  .homePage .reveal.active {
+  .homePage .reveal.active,
+  .talksPage .reveal,
+  .talksPage .reveal.active {
     opacity: 1;
     transform: none;
     transition: none;

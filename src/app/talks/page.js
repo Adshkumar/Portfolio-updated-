@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ArticleAuthorHeader from "@/components/ArticleAuthorHeader";
+import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import ThemeNavbar from "@/components/ThemeNavbar";
 import { contactInfo, siteConfig } from "@/config/portfolio";
 
@@ -23,13 +24,14 @@ export default function TalksPage() {
   return (
     <div className="page talksPage">
       <main className="talksContainer">
+        <ScrollRevealObserver />
         <ArticleAuthorHeader />
         <Link className="articlesBackLink talksBackLink" href="/#home">
           <i className="fas fa-arrow-left" aria-hidden="true"></i>
           Portfolio
         </Link>
 
-        <section className="talksContent" aria-labelledby="talks-title">
+        <section className="talksContent reveal" aria-labelledby="talks-title">
           <div className="talksCopy">
             <header className="articlesHeader talksHeader">
               <p className="articlesEyebrow">Software · AI · Building products</p>

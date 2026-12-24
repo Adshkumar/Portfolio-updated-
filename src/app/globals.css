@@ -4122,3 +4122,392 @@ a.cred:hover {
     color: var(--visitor-accent);
   }
 }
+
+/* ===== Talks ===== */
+.talksPage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 32%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 32%, transparent) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 56px 56px;
+}
+
+.talksContainer {
+  width: 100%;
+  max-width: var(--container-width);
+  padding-top: 16px;
+}
+
+.talksBackLink {
+  margin-bottom: 30px;
+}
+
+.talksHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  padding: 12px 0;
+}
+
+.talksCopy {
+  min-width: 0;
+}
+
+.talksEyebrow {
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.talksCopy h1 {
+  max-width: 16ch;
+  color: var(--text);
+  font-family: inherit;
+  font-size: clamp(2.5rem, 7vw, 3.45rem);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.talksIntro {
+  max-width: 58ch;
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.45;
+}
+
+.talksTopics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.talksTopics li {
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.talksContact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.talksContact > i {
+  flex: 0 0 auto;
+  margin-top: 0.2em;
+  color: var(--accent);
+}
+
+.talksContact span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.talksContact strong {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.talksContact:hover,
+.talksContact:focus-visible {
+  border-color: var(--accent);
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.talksPortrait {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--bg-elev);
+  box-shadow: 0 22px 60px color-mix(in srgb, #000 14%, transparent);
+}
+
+.talksPortraitImage {
+  position: relative;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.talksPortraitImage img {
+  transition: transform 500ms ease;
+}
+
+.talksPortrait:hover .talksPortraitImage img {
+  transform: scale(1.025);
+}
+
+.talksPortrait figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 13px 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.talksPortrait figcaption span:first-child {
+  color: var(--text-secondary);
+  font-weight: 650;
+}
+
+.talksPage a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .talksContainer {
+    padding-top: 20px;
+  }
+
+  .talksCopy h1 {
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 11vw, 3.45rem);
+  }
+
+  .talksIntro {
+    margin-top: 18px;
+  }
+
+  .talksContact {
+    width: 100%;
+    padding: 13px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .talksPortraitImage img {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .homePage {
+    padding: 20px 16px 112px;
+  }
+
+  .homePage .container {
+    padding-top: 16px;
+  }
+
+  .homePage .hero {
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .homePage .heroMain {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .homePage .heroAvatar {
+    width: 64px;
+    height: 64px;
+    margin-top: 2px;
+  }
+
+  .homePage .heroName {
+    font-size: clamp(1.5rem, 6vw, 1.9rem);
+    line-height: 1.2;
+  }
+
+  .homePage .heroTagline {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .homePage .heroActions {
+    align-self: flex-end;
+    gap: 2px;
+  }
+
+  .homePage .heroActions > .heroResume,
+  .homePage .heroActions > .heroMoreMenu > .heroMoreTrigger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .homePage .section {
+    margin-bottom: 36px;
+  }
+
+  .homePage .sectionTitle {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+  }
+
+  .homePage .sectionLead {
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .homePage .eduCard {
+    gap: 12px;
+    margin-top: 18px;
+    padding: 13px;
+  }
+
+  .homePage .eduInstitution {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .homePage .aboutStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .homePage .statCard {
+    min-width: 0;
+    padding: 14px 8px;
+  }
+
+  .homePage .statNumber {
+    font-size: 1.35rem;
+  }
+
+  .homePage .statLabel {
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .talksPage {
+    padding: 12px 12px 88px;
+  }
+
+  .talksContainer {
+    padding-top: 4px;
+  }
+
+  .talksPage .articleAuthorHeader {
+    margin-bottom: 12px;
+  }
+
+  .talksBackLink {
+    margin-bottom: 12px;
+  }
+
+  .talksPage .heroMain {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .talksPage .heroAvatar {
+    width: 56px;
+    height: 56px;
+    margin-top: 2px;
+  }
+
+  .talksHero {
+    gap: 12px;
+    padding: 6px 0;
+  }
+
+  .talksEyebrow {
+    margin-bottom: 6px;
+  }
+
+  .talksIntro {
+    margin-top: 10px;
+    line-height: 1.35;
+  }
+
+  .talksTopics {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .talksTopics li {
+    padding: 5px 9px;
+  }
+
+  .talksContact {
+    margin-top: 10px;
+    gap: 8px;
+    padding: 10px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .homePage {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .homePage .heroMain {
+    gap: 11px;
+  }
+
+  .homePage .heroAvatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .homePage .heroName {
+    font-size: 1.45rem;
+  }
+
+  .homePage .eduCard {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .homePage .eduIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .talksPage {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .talksHero {
+    gap: 10px;
+  }
+
+  .talksPortrait figcaption {
+    padding: 11px 14px;
+    flex-direction: column;
+  }
+}

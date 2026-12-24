@@ -31,9 +31,9 @@ export default function TalksPage() {
           Portfolio
         </Link>
 
-        <section className="talksContent reveal" aria-labelledby="talks-title">
+        <section className="talksContent" aria-labelledby="talks-title">
           <div className="talksCopy">
-            <header className="articlesHeader talksHeader">
+            <header className="articlesHeader talksHeader reveal">
               <p className="articlesEyebrow">Software · AI · Building products</p>
               <h1 id="talks-title">Talks &amp; Conversations</h1>
               <p>
@@ -44,13 +44,13 @@ export default function TalksPage() {
               </p>
             </header>
 
-            <ul className="talksTopics" aria-label="Topics I am interested in">
+            <ul className="talksTopics reveal" aria-label="Topics I am interested in">
               <li>Software engineering</li>
               <li>AI-powered tools</li>
               <li>Building useful products</li>
             </ul>
 
-            <a className="talksContact" href={`mailto:${contactInfo.email}`}>
+            <a className="talksContact reveal" href={`mailto:${contactInfo.email}`}>
               <i className="far fa-envelope" aria-hidden="true"></i>
               <span>
                 Want to discuss a future talk or an idea? Email me at{" "}
@@ -59,7 +59,7 @@ export default function TalksPage() {
             </a>
           </div>
 
-          <figure className="talksPortrait">
+          <figure className="talksPortrait reveal">
             <div className="talksPortraitImage">
               <Image
                 src="/adarsh-profile.png"

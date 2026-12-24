@@ -797,8 +797,9 @@ strong {
 }
 
 .talksHeader > p:last-child {
-  margin-top: 14px;
-  line-height: 1.6;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 .talksTopics {
@@ -908,8 +909,7 @@ strong {
   }
 
   .talksHeader > p:last-child {
-    margin-top: 10px;
-    font-size: 0.94rem;
+    margin-top: 12px;
   }
 
   .talksTopics {

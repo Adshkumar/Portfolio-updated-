@@ -187,9 +187,9 @@ Interpret telemetry in context and over time:
 
 ## References
 
-- [W3C Recommendation: WebRTC 1.0: Real-Time Communication Between Browsers](https://www.w3.org/TR/webrtc/)
-- [IETF RFC 8445: Interactive Connectivity Establishment (ICE)](https://www.rfc-editor.org/rfc/rfc8445)
-- [IETF RFC 8866: Session Description Protocol (SDP)](https://www.rfc-editor.org/rfc/rfc8866)
-- [IETF RFC 5764: DTLS Extension to Establish Keys for SRTP](https://www.rfc-editor.org/rfc/rfc5764)
-- [IETF RFC 8656: Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656)
-- [IETF RFC 8838: Trickle ICE](https://www.rfc-editor.org/rfc/rfc8838)
+- [W3C Recommendation: WebRTC 1.0: Real-Time Communication Between Browsers](https://www.w3.org/TR/webrtc/) — specifies browser APIs for establishing and managing peer connections.
+- [IETF RFC 8445: Interactive Connectivity Establishment (ICE)](https://www.rfc-editor.org/rfc/rfc8445) — defines how peers gather and test candidate network paths.
+- [IETF RFC 8866: Session Description Protocol (SDP)](https://www.rfc-editor.org/rfc/rfc8866) — specifies the format for describing multimedia sessions and their parameters.
+- [IETF RFC 5764: DTLS Extension to Establish Keys for SRTP](https://www.rfc-editor.org/rfc/rfc5764) — defines how DTLS establishes keys used to protect RTP media.
+- [IETF RFC 8656: Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656) — specifies relaying media when a direct peer-to-peer path cannot be established.
+- [IETF RFC 8838: Trickle ICE](https://www.rfc-editor.org/rfc/rfc8838) — describes sending ICE candidates incrementally while connectivity checks are underway.

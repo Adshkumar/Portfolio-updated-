@@ -290,8 +290,8 @@ Retry-After: 12
 
 ## References
 
-- [IETF RFC 6585: Additional HTTP Status Codes (Section 4: 429 Too Many Requests)](https://www.rfc-editor.org/rfc/rfc6585)
-- [IETF Internet-Draft: RateLimit header fields for HTTP (work in progress)](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/)
-- [Envoy Proxy: Global Rate Limiting Architecture](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting)
-- [Redis Documentation: Programmability with Lua Scripts](https://redis.io/docs/latest/develop/interact/programmability/eval-intro/)
-- [Martin Fowler: Circuit Breaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html)
+- [IETF RFC 6585: Additional HTTP Status Codes (Section 4: 429 Too Many Requests)](https://www.rfc-editor.org/rfc/rfc6585) — defines the 429 response and notes that servers may include `Retry-After`.
+- [IETF Internet-Draft: RateLimit header fields for HTTP (work in progress)](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) — proposes response fields for communicating rate-limit policies and quota.
+- [Envoy Proxy: Global Rate Limiting Architecture](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting) — describes per-request and quota-based rate limiting across Envoy instances.
+- [Redis Documentation: Programmability with Lua Scripts](https://redis.io/docs/latest/develop/interact/programmability/eval-intro/) — explains server-side Lua scripts and their atomic execution.
+- [Martin Fowler: Circuit Breaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html) — explains how to stop repeated calls to a failing dependency and limit cascading failures.

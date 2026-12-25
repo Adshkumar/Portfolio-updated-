@@ -216,6 +216,6 @@ Use `select()` or `poll()` when their simpler interface and workload are a good 
 
 ## References
 
-- [Linux man-pages: `select(2)`](https://man7.org/linux/man-pages/man2/select.2.html)
-- [Linux man-pages: `poll(2)`](https://man7.org/linux/man-pages/man2/poll.2.html)
-- [Linux man-pages: `epoll(7)`](https://man7.org/linux/man-pages/man7/epoll.7.html)
+- [Linux man-pages: `select(2)`](https://man7.org/linux/man-pages/man2/select.2.html) — documents `select` readiness checks and its descriptor-set interface.
+- [Linux man-pages: `poll(2)`](https://man7.org/linux/man-pages/man2/poll.2.html) — documents `poll` and its per-descriptor event list.
+- [Linux man-pages: `epoll(7)`](https://man7.org/linux/man-pages/man7/epoll.7.html) — explains Linux's scalable event-notification interface and its edge- and level-triggered modes.

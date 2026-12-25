@@ -137,8 +137,8 @@ When the SFU switches a subscriber from receiving a Low simulcast layer to a Hig
 
 ## References
 
-- [W3C Recommendation: WebRTC 1.0 (Section 5: MediaStreamTrack and RTCRtpSender)](https://www.w3.org/TR/webrtc/)
-- [IETF RFC 7667: RTP Topologies (Section 3.7: Selective Forwarding Middlebox)](https://www.rfc-editor.org/rfc/rfc7667)
-- [IETF RFC 6464: A Real-time Transport Protocol (RTP) Header Extension for Client-to-Server Sound Level Indication](https://www.rfc-editor.org/rfc/rfc6464)
-- [IETF RFC 8834: Media Transport and Use of RTP in WebRTC](https://www.rfc-editor.org/rfc/rfc8834)
-- [IETF RFC 9605: Secure Frame (SFrame) Architecture](https://www.rfc-editor.org/rfc/rfc9605)
+- [W3C Recommendation: WebRTC 1.0 (Section 5: MediaStreamTrack and RTCRtpSender)](https://www.w3.org/TR/webrtc/) — specifies browser media tracks and RTP sender APIs.
+- [IETF RFC 7667: RTP Topologies (Section 3.7: Selective Forwarding Middlebox)](https://www.rfc-editor.org/rfc/rfc7667) — defines RTP forwarding topologies used to reason about SFUs.
+- [IETF RFC 6464: A Real-time Transport Protocol (RTP) Header Extension for Client-to-Server Sound Level Indication](https://www.rfc-editor.org/rfc/rfc6464) — defines an RTP extension for conveying audio-level information.
+- [IETF RFC 8834: Media Transport and Use of RTP in WebRTC](https://www.rfc-editor.org/rfc/rfc8834) — describes RTP's role and requirements in WebRTC media transport.
+- [IETF RFC 9605: Secure Frame (SFrame) Architecture](https://www.rfc-editor.org/rfc/rfc9605) — describes end-to-end media-frame encryption for group communication systems.

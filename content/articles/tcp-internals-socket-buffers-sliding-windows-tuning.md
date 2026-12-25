@@ -139,5 +139,5 @@ Socket buffer autotuning, listen backlogs, ephemeral port ranges, and congestion
 
 ## References
 
-- [IETF RFC 9293: Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293)
-- [Linux kernel documentation: IP sysctl settings](https://docs.kernel.org/networking/ip-sysctl.html)
+- [IETF RFC 9293: Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293) — specifies TCP's core connection, sequencing, and retransmission behavior.
+- [Linux kernel documentation: IP sysctl settings](https://docs.kernel.org/networking/ip-sysctl.html) — documents Linux networking controls relevant to socket-buffer and TCP tuning.

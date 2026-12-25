@@ -202,9 +202,9 @@ HTTP/3 can help on some networks, but adopting it requires evaluating infrastruc
 
 ## References
 
-- [IETF RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112)
-- [IETF RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113)
-- [IETF RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114)
-- [IETF RFC 9000: QUIC Transport](https://www.rfc-editor.org/rfc/rfc9000)
-- [IETF RFC 9001: Using TLS to Secure QUIC](https://www.rfc-editor.org/rfc/rfc9001)
-- [IETF RFC 9293: Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293)
+- [IETF RFC 9112: HTTP/1.1](https://www.rfc-editor.org/rfc/rfc9112) — specifies HTTP/1.1 message syntax, connection handling, and request routing.
+- [IETF RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113) — specifies HTTP/2 framing, streams, and connection-level behavior.
+- [IETF RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114) — specifies HTTP mapping over the QUIC transport.
+- [IETF RFC 9000: QUIC Transport](https://www.rfc-editor.org/rfc/rfc9000) — defines QUIC streams, connection establishment, and transport behavior.
+- [IETF RFC 9001: Using TLS to Secure QUIC](https://www.rfc-editor.org/rfc/rfc9001) — specifies how TLS 1.3 secures QUIC connections.
+- [IETF RFC 9293: Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293) — defines the current core TCP protocol specification.

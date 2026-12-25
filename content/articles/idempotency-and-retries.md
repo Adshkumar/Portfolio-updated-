@@ -234,8 +234,8 @@ Randomizing the delay reduces synchronized retry bursts; it does not guarantee a
 
 ## References
 
-- [IETF RFC 9110: HTTP Semantics (Section 9.2.2: Idempotent Methods)](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods)
-- [IETF Internet-Draft: The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/)
-- [AWS Architecture: Exponential Backoff And Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)
-- [Stripe Engineering: Designing robust and predictable APIs with idempotency](https://stripe.com/blog/idempotency)
-- [Martin Kleppmann: Designing Data-Intensive Applications, Chapter 8: Trouble with Distributed Systems](https://dataintensive.net/)
+- [IETF RFC 9110: HTTP Semantics (Section 9.2.2: Idempotent Methods)](https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods) — defines idempotent HTTP methods and their intended semantics.
+- [IETF Internet-Draft: The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) — proposes a standard request field for identifying retryable operations.
+- [AWS Architecture: Exponential Backoff And Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) — explains retry delays and jitter to reduce synchronized retry load.
+- [Stripe Engineering: Designing robust and predictable APIs with idempotency](https://stripe.com/blog/idempotency) — describes how idempotency keys make payment API retries safer.
+- [Martin Kleppmann: Designing Data-Intensive Applications, Chapter 8: Trouble with Distributed Systems](https://dataintensive.net/) — covers network and process failures that make retries and delivery guarantees difficult.

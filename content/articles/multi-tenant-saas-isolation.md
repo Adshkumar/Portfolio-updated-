@@ -208,7 +208,7 @@ Rate limiting requests per second is insufficient. Enforce multi-dimensional bou
 
 ## References
 
-- [AWS SaaS Factory: SaaS Tenant Isolation Strategies](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html)
-- [PostgreSQL Documentation: Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
-- [OWASP Cheat Sheet: Multi-Tenancy Architecture](https://cheatsheetseries.owasp.org/)
-- [Martin Kleppmann: Designing Data-Intensive Applications, Chapter 12: The Future of Data Systems](https://dataintensive.net/)
+- [AWS SaaS Factory: SaaS Tenant Isolation Strategies](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html) — compares tenant isolation models and their operational trade-offs.
+- [PostgreSQL Documentation: Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — explains database policies that restrict rows by the current user or tenant.
+- [OWASP Cheat Sheet: Multi-Tenancy Architecture](https://cheatsheetseries.owasp.org/) — provides an entry point to OWASP's application-security guidance relevant to tenant boundaries.
+- [Martin Kleppmann: Designing Data-Intensive Applications, Chapter 12: The Future of Data Systems](https://dataintensive.net/) — discusses data-system architecture and the trade-offs involved in combining storage and processing.

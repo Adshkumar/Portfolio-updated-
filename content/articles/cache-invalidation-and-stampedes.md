@@ -227,8 +227,8 @@ In multi-tenant SaaS environments, sharing a single Redis instance without stric
 
 ## References
 
-- [Vattani, Chierichetti, Lowenstein: Optimal Probabilistic Cache Invalidation (XFetch Algorithm)](https://www.vldb.org/pvldb/vol8/p886-vattani.pdf)
-- [AWS Builders' Library: Caching Challenges and Strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)
-- [Redis Documentation: Distributed Locks with Redlock](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/)
-- [Martin Kleppmann: Designing Data-Intensive Applications, Chapter 11: Stream Processing](https://dataintensive.net/)
-- [Debezium Documentation: Architecture and Change Data Capture Patterns](https://debezium.io/documentation/reference/stable/architecture.html)
+- [Vattani, Chierichetti, Lowenstein: Optimal Probabilistic Cache Invalidation (XFetch Algorithm)](https://www.vldb.org/pvldb/vol8/p886-vattani.pdf) — presents probabilistic early expiration to spread cache refresh work and reduce stampedes.
+- [AWS Builders' Library: Caching Challenges and Strategies](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/) — discusses cache consistency, expiration, and failure trade-offs from production systems.
+- [Redis Documentation: Distributed Locks with Redlock](https://redis.io/docs/latest/develop/use/patterns/distributed-locks/) — describes Redis-based distributed locking and its assumptions.
+- [Martin Kleppmann: Designing Data-Intensive Applications, Chapter 11: Stream Processing](https://dataintensive.net/) — provides background on streams and event-driven processing used by invalidation pipelines.
+- [Debezium Documentation: Architecture and Change Data Capture Patterns](https://debezium.io/documentation/reference/stable/architecture.html) — explains how database changes can be captured and propagated as events.

@@ -231,8 +231,8 @@ Select an **LSM Tree storage engine** when:
 
 ## References
 
-- [PostgreSQL Documentation: Chapter 64. B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html)
-- [MySQL Internals: InnoDB Page Structure](https://dev.mysql.com/doc/internals/en/innodb-page-structure.html)
-- [RocksDB Documentation: Compaction and Architecture Overview](https://github.com/facebook/rocksdb/wiki)
-- [Goetz Graefe: Modern B-Tree Techniques (Foundations and Trends in Databases)](https://dl.acm.org/doi/10.1561/1900000028)
-- [Patrick O'Neil, Edward O'Neil, Gerhard Weikum: The Log-Structured Merge-Tree (LSM-tree)](https://www.cs.umb.edu/~poneil/lsmtree.pdf)
+- [PostgreSQL Documentation: Chapter 64. B-Tree Indexes](https://www.postgresql.org/docs/current/btree.html) — documents PostgreSQL's B-tree implementation and supported index operations.
+- [MySQL Internals: InnoDB Page Structure](https://dev.mysql.com/doc/internals/en/innodb-page-structure.html) — describes how InnoDB stores records and index pages.
+- [RocksDB Documentation: Compaction and Architecture Overview](https://github.com/facebook/rocksdb/wiki) — introduces RocksDB's storage layout and compaction model.
+- [Goetz Graefe: Modern B-Tree Techniques (Foundations and Trends in Databases)](https://dl.acm.org/doi/10.1561/1900000028) — surveys modern B-tree design and implementation techniques.
+- [Patrick O'Neil, Edward O'Neil, Gerhard Weikum: The Log-Structured Merge-Tree (LSM-tree)](https://www.cs.umb.edu/~poneil/lsmtree.pdf) — presents the LSM-tree design for write-intensive storage workloads.

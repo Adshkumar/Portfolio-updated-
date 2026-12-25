@@ -167,7 +167,7 @@ Do not shard solely because a dataset is large. First measure the actual bottlen
 
 ## References
 
-- [PostgreSQL: Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html)
-- [Dynamo: Amazon's Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
-- [Cassandra: Consistent Hashing](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html)
-- [Redis Cluster Specification: Hash Slots and Resharding](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+- [PostgreSQL: Table Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html) — documents declarative range, list, and hash partitioning in PostgreSQL.
+- [Dynamo: Amazon's Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) — presents a distributed key-value design using partitioning and replication.
+- [Cassandra: Consistent Hashing](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) — explains Cassandra's token-ring data distribution and partition placement.
+- [Redis Cluster Specification: Hash Slots and Resharding](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) — describes cluster hash slots, key routing, and slot migration.

@@ -203,8 +203,8 @@ For asynchronous architectures (Kafka, SQS), schemas evolve via binary serializa
 
 ## References
 
-- [Martin Fowler: Parallel Change (Expand and Contract)](https://martinfowler.com/bliki/ParallelChange.html)
-- [IETF RFC 8594: The Sunset HTTP Header Field](https://www.rfc-editor.org/rfc/rfc8594.html)
-- [IETF RFC 9745: The Deprecation HTTP Response Header Field](https://www.rfc-editor.org/rfc/rfc9745)
-- [PostgreSQL Documentation: Explicit Locking and Concurrent Index Creation](https://www.postgresql.org/docs/current/explicit-locking.html)
-- [Martin Kleppmann: Schema Evolution in Avro, Protocol Buffers and Thrift](https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html)
+- [Martin Fowler: Parallel Change (Expand and Contract)](https://martinfowler.com/bliki/ParallelChange.html) — presents a staged migration technique that keeps old and new interfaces working during rollout.
+- [IETF RFC 8594: The Sunset HTTP Header Field](https://www.rfc-editor.org/rfc/rfc8594.html) — defines a response header for announcing when a resource is expected to become unavailable.
+- [IETF RFC 9745: The Deprecation HTTP Response Header Field](https://www.rfc-editor.org/rfc/rfc9745) — standardizes a response header for communicating that a resource is deprecated.
+- [PostgreSQL Documentation: Explicit Locking and Concurrent Index Creation](https://www.postgresql.org/docs/current/explicit-locking.html) — documents lock behavior that affects safe database changes and index operations.
+- [Martin Kleppmann: Schema Evolution in Avro, Protocol Buffers and Thrift](https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html) — explains compatibility rules for evolving serialized data schemas.

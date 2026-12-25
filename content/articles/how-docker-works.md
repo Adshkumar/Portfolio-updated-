@@ -449,8 +449,8 @@ Minimal or distroless images may not contain a shell.
 
 ## References
 
-- [Docker: Get Started](https://docs.docker.com/get-started/)
-- [Docker: Dockerfile Reference](https://docs.docker.com/reference/dockerfile/)
-- [Docker: Container Networking](https://docs.docker.com/engine/network/)
-- [Docker: Volumes](https://docs.docker.com/engine/storage/volumes/)
-- [Open Container Initiative: Specifications](https://opencontainers.org/release/)
+- [Docker: Get Started](https://docs.docker.com/get-started/) — introduces images, containers, and the basic Docker workflow.
+- [Docker: Dockerfile Reference](https://docs.docker.com/reference/dockerfile/) — documents instructions used to build container images.
+- [Docker: Container Networking](https://docs.docker.com/engine/network/) — explains Docker network drivers and container connectivity.
+- [Docker: Volumes](https://docs.docker.com/engine/storage/volumes/) — describes persistent storage managed separately from a container's writable layer.
+- [Open Container Initiative: Specifications](https://opencontainers.org/release/) — provides the image, runtime, and distribution specifications used across container tools.

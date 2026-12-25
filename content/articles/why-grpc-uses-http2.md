@@ -120,8 +120,8 @@ Choose based on the clients and operational environment:
 
 ## References
 
-- [gRPC: Core concepts, architecture, and lifecycle](https://grpc.io/docs/what-is-grpc/core-concepts/)
-- [gRPC over HTTP/2 protocol](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)
-- [IETF RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113)
-- [gRPC: Deadlines](https://grpc.io/docs/guides/deadlines/)
-- [Protocol Buffers: Overview](https://protobuf.dev/overview/)
+- [gRPC: Core concepts, architecture, and lifecycle](https://grpc.io/docs/what-is-grpc/core-concepts/) — introduces gRPC services, RPC methods, and the request lifecycle.
+- [gRPC over HTTP/2 protocol](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) — specifies how gRPC messages, metadata, and status are carried over HTTP/2.
+- [IETF RFC 9113: HTTP/2](https://www.rfc-editor.org/rfc/rfc9113) — defines the HTTP/2 transport features used by gRPC.
+- [gRPC: Deadlines](https://grpc.io/docs/guides/deadlines/) — explains how clients set time limits and propagate deadlines to servers.
+- [Protocol Buffers: Overview](https://protobuf.dev/overview/) — introduces Protocol Buffers as a schema-based serialization format.

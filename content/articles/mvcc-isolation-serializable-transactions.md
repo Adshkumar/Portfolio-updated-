@@ -136,7 +136,7 @@ Assert the invariant after all transactions finish, and verify that serializatio
 
 ## References
 
-- [PostgreSQL: Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
-- [PostgreSQL: Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html)
-- [Berenson et al.: A Critique of ANSI SQL Isolation Levels](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf)
-- [Fekete et al.: Making Snapshot Isolation Serializable](https://www.cs.umb.edu/~poneil/ROTransaction.pdf)
+- [PostgreSQL: Transaction Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) — describes PostgreSQL's isolation levels and their visibility and concurrency behavior.
+- [PostgreSQL: Explicit Locking](https://www.postgresql.org/docs/current/explicit-locking.html) — documents table and row locks used to coordinate concurrent transactions.
+- [Berenson et al.: A Critique of ANSI SQL Isolation Levels](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf) — identifies anomalies that are not fully captured by the original isolation-level definitions.
+- [Fekete et al.: Making Snapshot Isolation Serializable](https://www.cs.umb.edu/~poneil/ROTransaction.pdf) — studies how to detect and prevent serialization anomalies under snapshot isolation.

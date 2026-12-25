@@ -137,8 +137,8 @@ It may be less suitable when an interface needs to be easily explored by browser
 
 ## References
 
-- [gRPC: Introduction](https://grpc.io/docs/what-is-grpc/introduction/)
-- [gRPC: Core concepts, architecture, and lifecycle](https://grpc.io/docs/what-is-grpc/core-concepts/)
-- [Protocol Buffers: Overview](https://protobuf.dev/overview/)
-- [Protocol Buffers: Proto3 language guide](https://protobuf.dev/programming-guides/proto3/)
-- [gRPC: Deadlines](https://grpc.io/docs/guides/deadlines/)
+- [gRPC: Introduction](https://grpc.io/docs/what-is-grpc/introduction/) — introduces gRPC as a framework for defining and calling remote services.
+- [gRPC: Core concepts, architecture, and lifecycle](https://grpc.io/docs/what-is-grpc/core-concepts/) — explains service definitions, generated clients, and RPC execution.
+- [Protocol Buffers: Overview](https://protobuf.dev/overview/) — describes the schema language and compact message serialization used by many RPC systems.
+- [Protocol Buffers: Proto3 language guide](https://protobuf.dev/programming-guides/proto3/) — documents Proto3 syntax, field types, and schema features.
+- [gRPC: Deadlines](https://grpc.io/docs/guides/deadlines/) — explains time limits for RPC calls and deadline propagation.

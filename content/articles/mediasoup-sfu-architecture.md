@@ -199,8 +199,8 @@ Configure mediasoup worker port ranges deliberately:
 
 ## References
 
-- [mediasoup Documentation: Architecture Overview](https://mediasoup.org/documentation/v3/mediasoup/design/)
-- [mediasoup Documentation: Scalability and Multi-Core Routing](https://mediasoup.org/documentation/v3/scalability/)
-- [mediasoup Documentation: Consumer Lifecycle and Pausing](https://mediasoup.org/documentation/v3/mediasoup/api/#consumer-resume)
-- [W3C Recommendation: WebRTC 1.0 Real-Time Communication](https://www.w3.org/TR/webrtc/)
-- [IETF RFC 7667: RTP Topologies](https://www.rfc-editor.org/rfc/rfc7667)
+- [mediasoup Documentation: Architecture Overview](https://mediasoup.org/documentation/v3/mediasoup/design/) — explains the Worker, Router, WebRTC transport, Producer, and Consumer model.
+- [mediasoup Documentation: Scalability and Multi-Core Routing](https://mediasoup.org/documentation/v3/scalability/) — describes distributing Routers and Workers across CPU cores.
+- [mediasoup Documentation: Consumer Lifecycle and Pausing](https://mediasoup.org/documentation/v3/mediasoup/api/#consumer-resume) — documents Consumer state and the pause/resume API.
+- [W3C Recommendation: WebRTC 1.0 Real-Time Communication](https://www.w3.org/TR/webrtc/) — specifies browser APIs for peer connections and real-time media.
+- [IETF RFC 7667: RTP Topologies](https://www.rfc-editor.org/rfc/rfc7667) — describes RTP topologies, including selective forwarding middleboxes.

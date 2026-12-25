@@ -2,10 +2,10 @@
   <title id="tcp-title">How TCP moves bytes through sender and receiver buffers</title>
   <desc id="tcp-desc">An application writes bytes into a sender socket buffer. TCP sends allowed bytes across the network and retains unacknowledged data. The receiver stores ordered bytes until its application reads them, then advertises available receive-window space. Receive and congestion windows independently limit in-flight data.</desc>
   <defs>
-    <marker id="tcp-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-    <marker id="tcp-green-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15803d"/></marker>
+    <marker id="tcp-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#2563eb"/></marker>
+    <marker id="tcp-green-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#15803d"/></marker>
     <style>
-      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.title{fill:#0f172a;font:700 28px system-ui,sans-serif}.heading{fill:#0f172a;font:700 20px system-ui,sans-serif}.label{fill:#334155;font:600 16px system-ui,sans-serif}.body{fill:#475569;font:15px system-ui,sans-serif}.small{fill:#64748b;font:14px system-ui,sans-serif}.bluebox{fill:#eff6ff;stroke:#60a5fa;stroke-width:2}.greenbox{fill:#f0fdf4;stroke:#4ade80;stroke-width:2}.amberbox{fill:#fffbeb;stroke:#fbbf24;stroke-width:2}.queue{fill:#e2e8f0;stroke:#94a3b8;stroke-width:1.5}.acked{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.flight{fill:#fef3c7;stroke:#f59e0b;stroke-width:1.5}.unsent{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.arrow{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#tcp-arrow)}.return{fill:none;stroke:#15803d;stroke-width:3;marker-end:url(#tcp-green-arrow)}
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.title{fill:#0f172a;font:700 28px system-ui,sans-serif}.heading{fill:#0f172a;font:700 20px system-ui,sans-serif}.label{fill:#334155;font:600 16px system-ui,sans-serif}.body{fill:#475569;font:15px system-ui,sans-serif}.small{fill:#64748b;font:14px system-ui,sans-serif}.bluebox{fill:#eff6ff;stroke:#60a5fa;stroke-width:2}.greenbox{fill:#f0fdf4;stroke:#4ade80;stroke-width:2}.amberbox{fill:#fffbeb;stroke:#fbbf24;stroke-width:2}.queue{fill:#e2e8f0;stroke:#94a3b8;stroke-width:1.5}.acked{fill:#dcfce7;stroke:#22c55e;stroke-width:1.5}.flight{fill:#fef3c7;stroke:#f59e0b;stroke-width:1.5}.unsent{fill:#dbeafe;stroke:#3b82f6;stroke-width:1.5}.arrow{fill:none;stroke:#2563eb;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#tcp-arrow)}.return{fill:none;stroke:#15803d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#tcp-green-arrow)}
     </style>
   </defs>
   <rect class="bg" width="1120" height="600" rx="24"/>
@@ -25,7 +25,7 @@
   <text class="small" x="104" y="326" text-anchor="middle">ACKed</text>
   <text class="small" x="193" y="326" text-anchor="middle">in flight</text>
   <text class="small" x="280" y="326" text-anchor="middle">queued</text>
-  <text class="small" x="62" y="362">Unacknowledged bytes stay available for retransmission.</text>
+  <text class="small" x="62" y="362">Unacked bytes stay queued until ACK.</text>
 
   <rect class="panel" x="404" y="112" width="312" height="264" rx="18"/>
   <text class="heading" x="428" y="150">2 · Network path</text>
@@ -36,8 +36,8 @@
   <path class="arrow" d="M686 215H768"/>
   <text class="small" x="560" y="282" text-anchor="middle">Loss? sender retransmits missing bytes</text>
   <text class="small" x="560" y="307" text-anchor="middle">after detecting a gap or timeout.</text>
-  <path class="return" d="M770 340C690 386 430 386 348 340"/>
-  <text class="small" x="560" y="367" text-anchor="middle">ACK + advertised receive window travel back</text>
+  <path class="return" d="M770 340C690 394 430 394 348 340"/>
+  <text class="small" x="560" y="358" text-anchor="middle">ACK + receive-window update returns</text>
 
   <rect class="panel" x="774" y="112" width="310" height="264" rx="18"/>
   <text class="heading" x="798" y="150">3 · Receiver</text>
@@ -48,7 +48,7 @@
   <rect class="bluebox" x="800" y="270" width="258" height="58" rx="12"/>
   <text class="label" x="929" y="295" text-anchor="middle">Receiving application</text>
   <text class="small" x="929" y="316" text-anchor="middle">read(bytes) frees buffer space</text>
-  <text class="small" x="800" y="360">rwnd advertises receiver capacity to the sender.</text>
+  <text class="small" x="800" y="360">rwnd advertises available space</text>
 
   <rect class="bluebox" x="36" y="408" width="510" height="142" rx="16"/>
   <text class="heading" x="62" y="445">Flow control · protects the receiver</text>

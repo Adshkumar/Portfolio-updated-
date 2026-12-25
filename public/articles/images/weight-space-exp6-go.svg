@@ -2,9 +2,9 @@
   <title id="title">Experiment 6: iterative Go policy editing with practice-game feedback</title>
   <desc id="desc">Astra writes a large Go policy in a Python sandbox, plays batches of practice games, inspects results, and revises selected weights before the next batch. Training and tree search are not used; held-out matches evaluate the final network.</desc>
   <defs>
-    <marker id="e6-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9299a1"/></marker>
+    <marker id="e6-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#9299a1"/></marker>
     <style>
-      .bg{fill:#f8fafc}.card{fill:#fff;stroke:#d1d5db;stroke-width:2}.soft{fill:#f1f3f5;stroke:#b7bdc4;stroke-width:2}.green{fill:#e9f7f0;stroke:#11875d;stroke-width:2}.title{fill:#111827;font:700 25px system-ui,sans-serif}.head{fill:#111827;font:700 19px system-ui,sans-serif}.text{fill:#374151;font:16px system-ui,sans-serif}.small{fill:#667085;font:14px system-ui,sans-serif}.arrow{fill:none;stroke:#9299a1;stroke-width:3;marker-end:url(#e6-arrow)}.flow{fill:none;stroke:#11875d;stroke-width:4;stroke-dasharray:2 12;stroke-linecap:round;animation:flow 1.8s linear infinite}.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes flow{to{stroke-dashoffset:-28}}@keyframes pulse{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
+      .bg{fill:#f8fafc}.card{fill:#fff;stroke:#d1d5db;stroke-width:2}.soft{fill:#f1f3f5;stroke:#b7bdc4;stroke-width:2}.green{fill:#e9f7f0;stroke:#11875d;stroke-width:2}.title{fill:#111827;font:700 25px system-ui,sans-serif}.head{fill:#111827;font:700 19px system-ui,sans-serif}.text{fill:#374151;font:16px system-ui,sans-serif}.small{fill:#667085;font:14px system-ui,sans-serif}.arrow{fill:none;stroke:#9299a1;stroke-width:3;marker-end:url(#e6-arrow);stroke-linecap:round;stroke-linejoin:round}.flow{fill:none;stroke:#11875d;stroke-width:4;stroke-dasharray:2 12;stroke-linecap:round;animation:flow 1.8s linear infinite}.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes flow{to{stroke-dashoffset:-28}}@keyframes pulse{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
     </style>
   </defs>
   <rect class="bg" width="1000" height="340" rx="18"/>
@@ -29,7 +29,7 @@
   <g fill="#c5cacf"><rect x="850" y="185" width="17" height="17"/><rect x="875" y="185" width="17" height="17"/><rect x="900" y="185" width="17" height="17"/><rect x="925" y="185" width="17" height="17"/></g>
   <rect x="875" y="185" width="17" height="17" fill="#c94c58" class="pulse"/>
   <path d="M255 164H300M535 164H583M778 164H820" class="arrow"/><path d="M255 164H300M535 164H583M778 164H820" class="flow"/>
-  <path d="M902 260C902 304 422 304 422 260" fill="none" stroke="#9299a1" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#e6-arrow)"/>
+  <path d="M902 260C902 304 422 304 422 260" fill="none" stroke="#9299a1" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#e6-arrow)" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M902 260C902 304 422 304 422 260" fill="none" stroke="#11875d" stroke-width="3" stroke-dasharray="2 12" class="flow"/>
   <text class="small" x="282" y="326">Repeat within the 50-batch budget; no gradient training or tree search.</text>
 </svg>

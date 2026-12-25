@@ -2,9 +2,9 @@
   <title id="title">Consistent hashing ring and node addition</title>
   <desc id="desc">Two hash rings show keys assigned to the next node clockwise. Before node D joins, key K1 belongs to node B. After D is added between nodes A and B, K1 moves to D while key K2 remains with B and node C's keys remain unchanged.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#22d3ee"/></marker>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#22d3ee"/></marker>
     <style>
-      .bg{fill:#0a0a0a}.panel{fill:#111;stroke:#404040;stroke-width:1.5}.ring{fill:none;stroke:#525252;stroke-width:2}.label{fill:#fff;font:600 15px system-ui,sans-serif}.sub{fill:#a3a3a3;font:13px system-ui,sans-serif}.title{fill:#fff;font:700 20px system-ui,sans-serif}.section{fill:#22d3ee;font:700 13px system-ui,sans-serif;letter-spacing:.5px}.node{fill:#22d3ee;stroke:#0a0a0a;stroke-width:3}.new-node{fill:#fbbf24;stroke:#0a0a0a;stroke-width:3}.ghost{fill:#111;stroke:#fbbf24;stroke-width:2;stroke-dasharray:4 3}.key{fill:#fbbf24;stroke:#0a0a0a;stroke-width:2}.moved-key{fill:#fbbf24;stroke:#fff;stroke-width:2}.line{stroke:#22d3ee;stroke-width:1.5;fill:none;marker-end:url(#arrow)}.interval{stroke:#fbbf24;stroke-width:5;fill:none;stroke-linecap:round}
+      .bg{fill:#0a0a0a}.panel{fill:#111;stroke:#404040;stroke-width:1.5}.ring{fill:none;stroke:#525252;stroke-width:2}.label{fill:#fff;font:600 15px system-ui,sans-serif}.sub{fill:#a3a3a3;font:13px system-ui,sans-serif}.title{fill:#fff;font:700 20px system-ui,sans-serif}.section{fill:#22d3ee;font:700 13px system-ui,sans-serif;letter-spacing:.5px}.node{fill:#22d3ee;stroke:#0a0a0a;stroke-width:3}.new-node{fill:#fbbf24;stroke:#0a0a0a;stroke-width:3}.ghost{fill:#111;stroke:#fbbf24;stroke-width:2;stroke-dasharray:4 3}.key{fill:#fbbf24;stroke:#0a0a0a;stroke-width:2}.moved-key{fill:#fbbf24;stroke:#fff;stroke-width:2}.line{stroke:#22d3ee;stroke-width:1.5;fill:none;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}.interval{stroke:#fbbf24;stroke-width:5;fill:none;stroke-linecap:round}
     </style>
   </defs>
   <rect class="bg" width="1000" height="470" rx="18"/>

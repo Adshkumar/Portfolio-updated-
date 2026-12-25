@@ -2,9 +2,9 @@
   <title id="epoll-title">How select, poll, and epoll find ready file descriptors</title>
   <desc id="epoll-desc">Select and poll receive a descriptor set on each wait and scan it for readiness. Epoll keeps registrations in a persistent kernel instance and returns ready events, which can avoid rescanning a large mostly idle set. All APIs still incur costs related to descriptors, events, and application work.</desc>
   <defs>
-    <marker id="epoll-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
+    <marker id="epoll-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#2563eb"/></marker>
     <style>
-      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.title{fill:#0f172a;font:700 27px system-ui,sans-serif}.heading{fill:#0f172a;font:700 20px system-ui,sans-serif}.label{fill:#334155;font:600 16px system-ui,sans-serif}.body{fill:#475569;font:15px system-ui,sans-serif}.small{fill:#64748b;font:14px system-ui,sans-serif}.scan{fill:#fef3c7;stroke:#f59e0b;stroke-width:2}.ready{fill:#dcfce7;stroke:#22c55e;stroke-width:2}.idle{fill:#e2e8f0;stroke:#94a3b8;stroke-width:1.5}.arrow{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#epoll-arrow)}.green{fill:#15803d;font:700 15px system-ui,sans-serif}.amber{fill:#a16207;font:700 15px system-ui,sans-serif}
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.title{fill:#0f172a;font:700 27px system-ui,sans-serif}.heading{fill:#0f172a;font:700 20px system-ui,sans-serif}.label{fill:#334155;font:600 16px system-ui,sans-serif}.body{fill:#475569;font:15px system-ui,sans-serif}.small{fill:#64748b;font:14px system-ui,sans-serif}.scan{fill:#fef3c7;stroke:#f59e0b;stroke-width:2}.ready{fill:#dcfce7;stroke:#22c55e;stroke-width:2}.idle{fill:#e2e8f0;stroke:#94a3b8;stroke-width:1.5}.arrow{fill:none;stroke:#2563eb;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#epoll-arrow)}.green{fill:#15803d;font:700 15px system-ui,sans-serif}.amber{fill:#a16207;font:700 15px system-ui,sans-serif}
     </style>
   </defs>
   <rect class="bg" width="1120" height="570" rx="24"/>

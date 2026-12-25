@@ -2,8 +2,8 @@
   <title id="title">mediasoup producer and consumer media flow</title>
   <desc id="desc">An authorized peer publishes a track through a WebRTC transport to a Producer in a Router. The application authorizes another peer's subscription, and the Router forwards compatible media through a Consumer and transport.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#22d3ee"/></marker>
-    <style>.bg{fill:#0a0a0a}.node{fill:#141414;stroke:#525252;stroke-width:1.4}.router{fill:#17232b;stroke:#22d3ee;stroke-width:1.7}.label{fill:#fff;font:600 15px system-ui,sans-serif}.sub{fill:#a3a3a3;font:12px system-ui,sans-serif}.title{fill:#fff;font:700 20px system-ui,sans-serif}.media{stroke:#22d3ee;stroke-width:2;fill:none;marker-end:url(#arrow)}.control{stroke:#c4b5fd;stroke-width:1.7;stroke-dasharray:6 5;fill:none}</style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#22d3ee"/></marker>
+    <style>.bg{fill:#0a0a0a}.node{fill:#141414;stroke:#525252;stroke-width:1.4}.router{fill:#17232b;stroke:#22d3ee;stroke-width:1.7}.label{fill:#fff;font:600 15px system-ui,sans-serif}.sub{fill:#a3a3a3;font:12px system-ui,sans-serif}.title{fill:#fff;font:700 20px system-ui,sans-serif}.media{stroke:#22d3ee;stroke-width:2;fill:none;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}.control{stroke:#c4b5fd;stroke-width:1.7;stroke-dasharray:6 5;fill:none}</style>
   </defs>
   <rect class="bg" width="960" height="360" rx="18"/><text class="title" x="28" y="38">mediasoup routes media; your app controls room policy</text>
   <rect class="node" x="30" y="126" width="135" height="68" rx="10"/><text class="label" x="64" y="154">Publisher</text><text class="sub" x="55" y="176">authorized peer</text>

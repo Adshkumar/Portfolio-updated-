@@ -2,14 +2,14 @@
   <title id="title">How an LLM can program in neural-network weight space</title>
   <desc id="desc">A task goal and model checkpoint go to an LLM, which inspects parameter structure and proposes a weight patch or a new network. The candidate is evaluated. An optional Python sandbox can inspect tensors and run forward passes, returning observations to the LLM; it does not provide gradients or perform training.</desc>
   <defs>
-    <marker id="wsp-arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#69727d"/>
+    <marker id="wsp-arrow-blue" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#69727d"/>
     </marker>
-    <marker id="wsp-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#11875d"/>
+    <marker id="wsp-arrow-green" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#11875d"/>
     </marker>
-    <marker id="wsp-arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#9299a1"/>
+    <marker id="wsp-arrow-amber" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#9299a1"/>
     </marker>
     <style>
       .bg{fill:#f8fafc}
@@ -23,9 +23,9 @@
       .label{fill:#334155;font:600 16px system-ui,sans-serif}
       .body{fill:#475569;font:15px system-ui,sans-serif}
       .small{fill:#64748b;font:14px system-ui,sans-serif}
-      .blue-arrow{fill:none;stroke:#69727d;stroke-width:3;marker-end:url(#wsp-arrow-blue)}
-      .green-arrow{fill:none;stroke:#11875d;stroke-width:3;marker-end:url(#wsp-arrow-green)}
-      .amber-arrow{fill:none;stroke:#9299a1;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#wsp-arrow-amber)}
+      .blue-arrow{fill:none;stroke:#69727d;stroke-width:3;marker-end:url(#wsp-arrow-blue);stroke-linecap:round;stroke-linejoin:round}
+      .green-arrow{fill:none;stroke:#11875d;stroke-width:3;marker-end:url(#wsp-arrow-green);stroke-linecap:round;stroke-linejoin:round}
+      .amber-arrow{fill:none;stroke:#9299a1;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#wsp-arrow-amber);stroke-linecap:round;stroke-linejoin:round}
       .node{fill:#e2e5e9;stroke:#8b929a;stroke-width:2}
       .edge{stroke:#9299a1;stroke-width:2}
       .flow-blue{fill:none;stroke:#9299a1;stroke-width:4;stroke-dasharray:2 13;stroke-linecap:round;animation:flow 1.8s linear infinite}

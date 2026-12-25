@@ -2,11 +2,11 @@
   <title id="title">Animated singular value decomposition of a weight update</title>
   <desc id="desc">A matrix update delta W is decomposed into left singular directions U, diagonal singular values Sigma, and right singular directions V transpose. The singular values rank each direction's strength. Keeping the largest k terms creates a rank-k approximation. This is a general SVD illustration, not the method used for the reported Qwen weight edit.</desc>
   <defs>
-    <marker id="svd-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#9299a1"/>
+    <marker id="svd-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#9299a1"/>
     </marker>
-    <marker id="svd-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0L10 5L0 10Z" fill="#11875d"/>
+    <marker id="svd-arrow-green" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#11875d"/>
     </marker>
     <style>
       .bg{fill:#f8fafc}
@@ -69,7 +69,7 @@
   </g>
   <text class="small" x="56" y="386">Rows × columns</text>
 
-  <path d="M244 258H272" fill="none" stroke="#9299a1" stroke-width="3" marker-end="url(#svd-arrow)"/>
+  <path d="M244 258H272" fill="none" stroke="#9299a1" stroke-width="3" marker-end="url(#svd-arrow)" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="flow" d="M244 258H272"/>
 
   <rect class="blue" x="280" y="112" width="184" height="294" rx="18"/>
@@ -84,7 +84,7 @@
   <text class="small" x="302" y="378">u₁ ⟂ u₂ (orthogonal)</text>
 
   <text class="math" x="473" y="272">×</text>
-  <path d="M496 258H512" fill="none" stroke="#9299a1" stroke-width="3" marker-end="url(#svd-arrow)"/>
+  <path d="M496 258H512" fill="none" stroke="#9299a1" stroke-width="3" marker-end="url(#svd-arrow)" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="flow" d="M496 258H512"/>
 
   <rect class="purple" x="520" y="112" width="184" height="294" rx="18"/>
@@ -102,7 +102,7 @@
   <text class="small" x="638" y="397">drop</text>
 
   <text class="math" x="710" y="272">×</text>
-  <path d="M733 258H749" fill="none" stroke="#9299a1" stroke-width="3" marker-end="url(#svd-arrow)"/>
+  <path d="M733 258H749" fill="none" stroke="#9299a1" stroke-width="3" marker-end="url(#svd-arrow)" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="flow" d="M733 258H749"/>
 
   <rect class="green" x="757" y="112" width="184" height="294" rx="18"/>
@@ -116,7 +116,7 @@
   <circle class="pulse" cx="849" cy="218" r="7" fill="#9299a1"/>
   <text class="small" x="779" y="378">v₁ ⟂ v₂ (orthogonal)</text>
 
-  <path d="M945 258H967" fill="none" stroke="#11875d" stroke-width="3" marker-end="url(#svd-arrow-green)"/>
+  <path d="M945 258H967" fill="none" stroke="#11875d" stroke-width="3" marker-end="url(#svd-arrow-green)" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="result-flow" d="M945 258H967"/>
   <rect class="panel" x="975" y="112" width="191" height="294" rx="18"/>
   <text class="heading" x="997" y="151">5. Approximate</text>

@@ -2,9 +2,9 @@
   <title id="title">Idempotent request and retry flow</title>
   <desc id="desc">The first request claims a scoped key, commits the business effect and stored response, and returns the result. A retry finds the completed record and replays the stored response without repeating the effect. Reusing the key with a different payload is rejected.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#22d3ee"/></marker>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#22d3ee"/></marker>
     <style>
-      .bg{fill:#0a0a0a}.node{fill:#141414;stroke:#525252;stroke-width:1.5}.label{fill:#fff;font:600 16px system-ui,sans-serif}.sub{fill:#a3a3a3;font:13px system-ui,sans-serif}.title{fill:#fff;font:700 20px system-ui,sans-serif}.line{stroke:#22d3ee;stroke-width:2;fill:none;marker-end:url(#arrow)}.warn{stroke:#f87171;fill:none;stroke-width:2;marker-end:url(#arrow)}.red{fill:#fca5a5;font:600 13px system-ui,sans-serif}
+      .bg{fill:#0a0a0a}.node{fill:#141414;stroke:#525252;stroke-width:1.5}.label{fill:#fff;font:600 16px system-ui,sans-serif}.sub{fill:#a3a3a3;font:13px system-ui,sans-serif}.title{fill:#fff;font:700 20px system-ui,sans-serif}.line{stroke:#22d3ee;stroke-width:2;fill:none;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}.warn{stroke:#f87171;fill:none;stroke-width:2;marker-end:url(#arrow);stroke-linecap:round;stroke-linejoin:round}.red{fill:#fca5a5;font:600 13px system-ui,sans-serif}
     </style>
   </defs>
   <rect class="bg" width="960" height="340" rx="18"/>

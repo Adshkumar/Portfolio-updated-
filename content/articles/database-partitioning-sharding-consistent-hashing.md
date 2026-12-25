@@ -92,6 +92,67 @@ Consistent hashing instead maps both keys and node ownership onto a circular has
 
 Figure 2: Each key walks clockwise to its first node token. Adding D splits the interval that previously belonged to B, so only keys in the new A-to-D interval change owner. The diagram illustrates placement only; the system still has to copy and validate those keys before routing is switched.
 
+Here is a compact Node.js example of the lookup rule. Each physical shard gets several virtual tokens, and a key is assigned to the first token at or clockwise from its hash:
+
+```javascript
+const { createHash } = require("node:crypto");
+
+function hash64(value) {
+  return createHash("sha256")
+    .update(value, "utf8")
+    .digest()
+    .readBigUInt64BE(0);
+}
+
+class ConsistentHashRing {
+  constructor(nodes, virtualNodes = 128) {
+    if (!Array.isArray(nodes) || nodes.length === 0) {
+      throw new Error("The ring needs at least one node");
+    }
+    if (new Set(nodes).size !== nodes.length) {
+      throw new Error("Node names must be unique");
+    }
+    if (!Number.isInteger(virtualNodes) || virtualNodes < 1) {
+      throw new Error("virtualNodes must be a positive integer");
+    }
+
+    this.points = [];
+    for (const node of nodes) {
+      for (let replica = 0; replica < virtualNodes; replica += 1) {
+        this.points.push({
+          token: hash64(`node:${node}:${replica}`),
+          node,
+        });
+      }
+    }
+    this.points.sort((left, right) => {
+      if (left.token < right.token) return -1;
+      if (left.token > right.token) return 1;
+      return left.node < right.node ? -1 : left.node > right.node ? 1 : 0;
+    });
+  }
+
+  owner(key) {
+    const keyToken = hash64(`key:${key}`);
+    let low = 0;
+    let high = this.points.length;
+
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (this.points[middle].token < keyToken) low = middle + 1;
+      else high = middle;
+    }
+
+    return this.points[low % this.points.length].node;
+  }
+}
+
+const ring = new ConsistentHashRing(["shard-a", "shard-b", "shard-c"]);
+console.log(ring.owner("tenant-42"));
+```
+
+The sorted token list lets each lookup use binary search. SHA-256 makes this example deterministic without extra dependencies; production systems should choose a stable hash that fits their workload. Virtual nodes improve balance in expectation, but this in-memory example only chooses an owner—it does not copy data or make a shard move safe.
+
 This limits *which keys need reassignment*. It does not copy the data, move connections, preserve transactions, or make the migration safe automatically. The system still needs a placement map and a protocol for moving ownership while reads and writes continue.
 
 Early ring designs assign one token to each node, which can produce uneven ranges. **Virtual nodes** give each physical node multiple tokens so ownership is spread over more, smaller intervals. This improves balance in expectation and allows a larger node to own more tokens, but it adds metadata and does not guarantee balance for a skewed workload. Even perfectly balanced key counts do not imply balanced bytes, CPU, or request rates.

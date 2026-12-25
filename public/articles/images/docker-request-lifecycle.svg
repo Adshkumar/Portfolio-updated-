@@ -2,10 +2,10 @@
   <title id="title">Docker client and runtime request lifecycle</title>
   <desc id="desc">A Docker CLI command passes through the Docker API to the daemon, containerd, and an OCI runtime. The runtime configures Linux kernel isolation and starts the container process. Status and logs return through the same stack.</desc>
   <defs>
-    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16a34a"/></marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#2563eb"/></marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#16a34a"/></marker>
     <style>
-      .bg{fill:#f8fafc}.zone{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.node{fill:#fff;stroke:#cbd5e1;stroke-width:2}.node-green{fill:#f0fdf4;stroke:#86efac;stroke-width:2}.title{fill:#0f172a;font:700 28px system-ui,sans-serif}.zone-title{fill:#0f172a;font:700 20px system-ui,sans-serif}.label{fill:#334155;font:700 17px system-ui,sans-serif}.body{fill:#475569;font:15px system-ui,sans-serif}.request{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#arrow-blue)}.return{fill:none;stroke:#16a34a;stroke-width:3;marker-end:url(#arrow-green)}.kernel{fill:#1e293b}.kernel-text{fill:#fff;font:700 17px system-ui,sans-serif}.note{fill:#fff7ed;stroke:#fdba74;stroke-width:2}.note-text{fill:#9a3412;font:700 15px system-ui,sans-serif}
+      .bg{fill:#f8fafc}.zone{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.node{fill:#fff;stroke:#cbd5e1;stroke-width:2}.node-green{fill:#f0fdf4;stroke:#86efac;stroke-width:2}.title{fill:#0f172a;font:700 28px system-ui,sans-serif}.zone-title{fill:#0f172a;font:700 20px system-ui,sans-serif}.label{fill:#334155;font:700 17px system-ui,sans-serif}.body{fill:#475569;font:15px system-ui,sans-serif}.request{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#arrow-blue);stroke-linecap:round;stroke-linejoin:round}.return{fill:none;stroke:#16a34a;stroke-width:3;marker-end:url(#arrow-green);stroke-linecap:round;stroke-linejoin:round}.kernel{fill:#1e293b}.kernel-text{fill:#fff;font:700 17px system-ui,sans-serif}.note{fill:#fff7ed;stroke:#fdba74;stroke-width:2}.note-text{fill:#9a3412;font:700 15px system-ui,sans-serif}
     </style>
   </defs>
   <rect class="bg" width="1120" height="500" rx="24"/>

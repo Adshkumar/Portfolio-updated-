@@ -2,10 +2,10 @@
   <title id="title">How a language model turns a prompt into generated text</title>
   <desc id="desc">A prompt is tokenized into IDs, converted into vectors, processed by causal Transformer layers, and turned into a next-token distribution. One token is selected and fed back into the model to continue generation. A separate training loop adjusts model parameters from examples.</desc>
   <defs>
-    <marker id="llm-arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker>
-    <marker id="llm-arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#16a34a"/></marker>
+    <marker id="llm-arrow-blue" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#2563eb"/></marker>
+    <marker id="llm-arrow-green" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="#16a34a"/></marker>
     <style>
-      .bg{fill:#f8fafc}.title{fill:#0f172a;font:700 29px system-ui,sans-serif}.sub{fill:#475569;font:16px system-ui,sans-serif}.box{fill:#fff;stroke:#cbd5e1;stroke-width:2}.input{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.model{fill:#f5f3ff;stroke:#c4b5fd;stroke-width:2}.output{fill:#f0fdf4;stroke:#86efac;stroke-width:2}.train{fill:#fff7ed;stroke:#fdba74;stroke-width:2}.h{fill:#0f172a;font:700 17px system-ui,sans-serif}.body{fill:#334155;font:15px system-ui,sans-serif}.small{fill:#64748b;font:14px system-ui,sans-serif}.arrow{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#llm-arrow-blue)}.loop{fill:none;stroke:#16a34a;stroke-width:3;marker-end:url(#llm-arrow-green)}.divider{stroke:#cbd5e1;stroke-width:1.5;stroke-dasharray:6 6}
+      .bg{fill:#f8fafc}.title{fill:#0f172a;font:700 29px system-ui,sans-serif}.sub{fill:#475569;font:16px system-ui,sans-serif}.box{fill:#fff;stroke:#cbd5e1;stroke-width:2}.input{fill:#eff6ff;stroke:#93c5fd;stroke-width:2}.model{fill:#f5f3ff;stroke:#c4b5fd;stroke-width:2}.output{fill:#f0fdf4;stroke:#86efac;stroke-width:2}.train{fill:#fff7ed;stroke:#fdba74;stroke-width:2}.h{fill:#0f172a;font:700 17px system-ui,sans-serif}.body{fill:#334155;font:15px system-ui,sans-serif}.small{fill:#64748b;font:14px system-ui,sans-serif}.arrow{fill:none;stroke:#2563eb;stroke-width:3;marker-end:url(#llm-arrow-blue);stroke-linecap:round;stroke-linejoin:round}.loop{fill:none;stroke:#16a34a;stroke-width:3;marker-end:url(#llm-arrow-green);stroke-linecap:round;stroke-linejoin:round}.divider{stroke:#cbd5e1;stroke-width:1.5;stroke-dasharray:6 6}
     </style>
   </defs>
   <rect class="bg" width="1200" height="700" rx="24"/>

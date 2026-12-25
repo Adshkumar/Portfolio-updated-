@@ -14,6 +14,10 @@
   --link: #ffffff;
   --accent: #f26522;
   --accent-hover: #ff8a52;
+  --code-keyword: #c4b5fd;
+  --code-string: #86efac;
+  --code-number: #fcd34d;
+  --code-title: #7dd3fc;
   --visitor-accent: var(--accent);
   --dock-bg: rgba(20, 20, 20, 0.8);
   --primary-hover: #e5e5e5;
@@ -41,6 +45,10 @@
   --link: #18181b;
   --accent: #c2410c;
   --accent-hover: #9a3412;
+  --code-keyword: #6f42c1;
+  --code-string: #166534;
+  --code-number: #8a5a00;
+  --code-title: #0550ae;
   --visitor-accent: var(--accent);
   --dock-bg: rgba(255, 255, 255, 0.88);
   --primary-hover: #3f3f46;
@@ -3578,17 +3586,17 @@ a.cred:hover {
 .articleProse .hljs-keyword,
 .articleProse .hljs-literal,
 .articleProse .hljs-type {
-  color: #c4b5fd;
+  color: var(--code-keyword);
 }
 
 .articleProse .hljs-string,
 .articleProse .hljs-attr {
-  color: #86efac;
+  color: var(--code-string);
 }
 
 .articleProse .hljs-number,
 .articleProse .hljs-built_in {
-  color: #fcd34d;
+  color: var(--code-number);
 }
 
 .articleProse .hljs-comment {
@@ -3598,7 +3606,7 @@ a.cred:hover {
 
 .articleProse .hljs-title,
 .articleProse .hljs-function {
-  color: #7dd3fc;
+  color: var(--code-title);
 }
 
 .articleProse blockquote {
@@ -3628,6 +3636,17 @@ a.cred:hover {
 .articleProse th {
   background: var(--surface);
   color: var(--text);
+  white-space: nowrap;
+}
+
+.articleProse th:first-child,
+.articleProse td:first-child {
+  white-space: nowrap;
+}
+
+.articleProse td code {
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .articleProse .articleImageButton {

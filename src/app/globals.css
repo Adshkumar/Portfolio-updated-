@@ -1037,6 +1037,25 @@ strong {
   .talksContent {
     gap: 16px;
   }
+
+  .talksCardBack {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .talksQrLink {
+    width: clamp(140px, 52%, 160px);
+  }
+
+  .talksPaymentHint {
+    max-width: none;
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+
+  .talksCardBackButton {
+    padding: 4px 8px;
+  }
 }
 
 @media (max-width: 380px) {

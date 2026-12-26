@@ -5,28 +5,26 @@ import Image from "next/image";
 
 const paymentLink =
   "upi://pay?pa=6204128348-wf2c-2@axl&pn=Adarsh%20%20Kumar&mc=0000&mode=02&purpose=00";
-const flippedStateKey = "talks-payment-card-flipped";
+const qrDisplayDurationMs = 20_000;
 
 export default function TalksPaymentCard({ name }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   useEffect(() => {
-    const restoreFlipState = () => {
-      setIsFlipped(window.sessionStorage.getItem(flippedStateKey) === "true");
-    };
+    if (!isFlipped) return;
 
-    restoreFlipState();
-    window.addEventListener("pageshow", restoreFlipState);
-    return () => window.removeEventListener("pageshow", restoreFlipState);
-  }, []);
+    const timeoutId = window.setTimeout(
+      () => setIsFlipped(false),
+      qrDisplayDurationMs
+    );
+    return () => window.clearTimeout(timeoutId);
+  }, [isFlipped]);
 
   const showPaymentQr = () => {
-    window.sessionStorage.setItem(flippedStateKey, "true");
     setIsFlipped(true);
   };
 
   const showPortrait = () => {
-    window.sessionStorage.removeItem(flippedStateKey);
     setIsFlipped(false);
   };
 
@@ -75,7 +73,7 @@ export default function TalksPaymentCard({ name }) {
             />
           </a>
           <p className="talksPaymentHint">
-            Tap the QR to open a UPI app, or scan it with your camera.
+            Scan or tap to pay · closes in 20 sec.
           </p>
           <button
             className="talksCardBackButton"

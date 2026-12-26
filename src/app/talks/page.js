@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import ArticleAuthorHeader from "@/components/ArticleAuthorHeader";
 import ScrollRevealObserver from "@/components/ScrollRevealObserver";
+import TalksPaymentCard from "@/components/TalksPaymentCard";
 import ThemeNavbar from "@/components/ThemeNavbar";
 import { contactInfo, siteConfig } from "@/config/portfolio";
 
@@ -59,22 +59,7 @@ export default function TalksPage() {
             </a>
           </div>
 
-          <figure className="talksPortrait reveal">
-            <div className="talksPortraitImage">
-              <Image
-                src="/adarsh-profile.png"
-                alt="Adarsh Kumar outdoors on campus"
-                fill
-                priority
-                sizes="(max-width: 760px) 100vw, 48vw"
-                style={{ objectFit: "cover", objectPosition: "center 38%" }}
-              />
-            </div>
-            <figcaption>
-              <span>{siteConfig.name}</span>
-              <span>Software engineer &amp; founder</span>
-            </figcaption>
-          </figure>
+          <TalksPaymentCard name={siteConfig.name} />
         </section>
       </main>
       <ThemeNavbar />

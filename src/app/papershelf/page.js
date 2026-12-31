@@ -11,6 +11,14 @@ export const metadata = {
 
 const PAPERS = [
   {
+    title: "DeepSeek-V3 Technical Report",
+    url: "https://arxiv.org/pdf/2412.19437",
+  },
+  {
+    title: "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+    url: "https://arxiv.org/pdf/2401.02954",
+  },
+  {
     title: "Real-time Data Infrastructure at Uber",
     url: "https://drive.google.com/file/d/120zrm63AxpWXNHCoY9aOo45mem_zrOcl/view?usp=sharing",
   },

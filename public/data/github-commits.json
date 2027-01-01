@@ -2,122 +2,6 @@
   "metric": "repository-commits",
   "years": [
     {
-      "year": 2025,
-      "commits": 76,
-      "publicCommits": 76,
-      "privateCommits": 0,
-      "daily": [
-        {
-          "date": "2025-08-27",
-          "commits": 3,
-          "publicCommits": 3,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-09-09",
-          "commits": 6,
-          "publicCommits": 6,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-10-02",
-          "commits": 1,
-          "publicCommits": 1,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-10-22",
-          "commits": 1,
-          "publicCommits": 1,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-10-23",
-          "commits": 15,
-          "publicCommits": 15,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-10-24",
-          "commits": 3,
-          "publicCommits": 3,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-10-26",
-          "commits": 2,
-          "publicCommits": 2,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-11-02",
-          "commits": 1,
-          "publicCommits": 1,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-11-04",
-          "commits": 1,
-          "publicCommits": 1,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-11-07",
-          "commits": 1,
-          "publicCommits": 1,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-11-09",
-          "commits": 12,
-          "publicCommits": 12,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-11-26",
-          "commits": 1,
-          "publicCommits": 1,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-11-27",
-          "commits": 1,
-          "publicCommits": 1,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-11-29",
-          "commits": 6,
-          "publicCommits": 6,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-12-08",
-          "commits": 8,
-          "publicCommits": 8,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-12-09",
-          "commits": 6,
-          "publicCommits": 6,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-12-13",
-          "commits": 2,
-          "publicCommits": 2,
-          "privateCommits": 0
-        },
-        {
-          "date": "2025-12-31",
-          "commits": 6,
-          "publicCommits": 6,
-          "privateCommits": 0
-        }
-      ]
-    },
-    {
       "year": 2026,
       "commits": 695,
       "publicCommits": 606,
@@ -1114,8 +998,15 @@
           "privateCommits": 0
         }
       ]
+    },
+    {
+      "year": 2027,
+      "commits": 0,
+      "publicCommits": 0,
+      "privateCommits": 0,
+      "daily": []
     }
   ],
-  "total": 771,
-  "updatedAt": "2026-12-31T22:16:09.010Z"
+  "total": 695,
+  "updatedAt": "2027-01-01T02:46:43.514Z"
 }

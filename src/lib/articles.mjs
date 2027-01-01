@@ -320,7 +320,8 @@ export function renderArticleMarkdown(body) {
       ? hljs.highlight(text, { language: safeLanguage, ignoreIllegals: true }).value
       : escapeHtml(text);
     const className = safeLanguage ? ` class="language-${safeLanguage}"` : "";
-    return `<pre><code${className}>${code}</code></pre>\n`;
+    const label = safeLanguage || "text";
+    return `<div class="articleCodeBlock" data-language="${escapeHtml(label)}"><div class="articleCodeHeader"><span class="articleCodeLanguage">${escapeHtml(label.toUpperCase())}</span><button type="button" class="articleCodeCopy" aria-label="Copy code"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button></div><pre><code${className}>${code}</code></pre></div>\n`;
   };
   renderer.heading = ({ depth, text, tokens }) => {
     const base = slugifyHeading(text);

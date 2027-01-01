@@ -3688,6 +3688,78 @@ a.cred:hover {
   tab-size: 2;
 }
 
+.articleCodeBlock {
+  margin: 1em 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 76%, var(--border));
+  border-radius: 12px;
+  background-color: var(--bg-elev);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 30%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow:
+    0 10px 28px color-mix(in srgb, var(--bg) 38%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+.articleCodeHeader {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.articleCodeLanguage {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.articleCodeCopy {
+  display: inline-flex;
+  min-width: 66px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg-elev);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.72rem;
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background var(--transition);
+}
+
+.articleCodeCopy:hover,
+.articleCodeCopy:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.articleProse .articleCodeBlock pre {
+  margin: 0;
+  overflow-x: hidden;
+  border: 0;
+  border-radius: 0 0 12px 12px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .articleProse pre code {
   padding: 0;
   border: 0;
